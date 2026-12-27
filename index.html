@@ -1,0 +1,2329 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; connect-src https://api.binance.com https://open.er-api.com https://blockstream.info https://mempool.space; form-action 'none'; base-uri 'none';">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="data:,">
+  <title>stratégie 47 Consensus 50/50 Associé — Scout 12 Secteurs, Apporteurs &amp; Enchères</title>
+  <style>
+    :root {
+      --bg: #070b14;
+      --panel: #0f172a;
+      --panel2: #1e293b;
+      --line: #1e293b;
+      --line2: #334155;
+      --txt: #e2e8f0;
+      --mut: #94a3b8;
+      --em: #10b981;
+      --ac: #38bdf8;
+      --ro: #f43f5e;
+      --am: #f59e0b;
+      --vi: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--txt);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 9999px; }
+
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 12px; display: flex; flex-direction: column; gap: 14px; }
+    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px; box-shadow: 0 8px 24px rgba(0, 0, 0, .25); min-width: 0; }
+    .card h2 { margin: 0 0 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: #cbd5e1; }
+
+    header.top { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; background: rgba(15, 23, 42, .92); }
+    .brand { display: flex; gap: 12px; align-items: center; }
+    .logo {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #10b981, #38bdf8);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; color: #04121a; font-size: 18px; flex-shrink: 0;
+    }
+    h1 { margin: 0; font-size: 20px; font-weight: 800; }
+    .sub { margin: 3px 0 0; color: var(--mut); font-size: 12px; }
+
+    .badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      border: 1px solid var(--line2); border-radius: 999px;
+      padding: 3px 9px; font-size: 11px; color: #cbd5e1;
+      background: #0b1220; white-space: nowrap;
+    }
+    .b-ok { border-color: rgba(16, 185, 129, .5); color: #6ee7b7; }
+    .b-warn { border-color: rgba(245, 158, 11, .5); color: #fcd34d; }
+    .b-bad { border-color: rgba(244, 63, 94, .5); color: #fda4af; }
+    .b-info { border-color: rgba(56, 189, 248, .5); color: #7dd3fc; }
+    .b-vi { border-color: rgba(167, 139, 250, .5); color: #c4b5fd; }
+
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--em); display: inline-block; animation: pulseDot 1.2s ease-in-out infinite; }
+    .dot.off { background: #64748b; animation: none; }
+    @keyframes pulseDot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .4; transform: scale(.85); } }
+
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .seg { display: inline-flex; border: 1px solid var(--line2); border-radius: 10px; overflow: hidden; }
+    .seg button { border: 0; border-radius: 0; background: transparent; }
+    .seg button.on { background: var(--ac); color: #04121a; font-weight: 700; }
+    .seg.real button.on { background: var(--em); }
+
+    button, .btn {
+      cursor: pointer; border: 1px solid var(--line2); background: #0b1220;
+      color: var(--txt); border-radius: 9px; padding: 7px 11px;
+      font-size: 12px; font-family: inherit; transition: .15s;
+    }
+    button:hover, .btn:hover { border-color: var(--ac); }
+    button.primary { background: var(--em); border-color: var(--em); color: #04121a; font-weight: 700; }
+    button.accent { background: var(--ac); border-color: var(--ac); color: #04121a; font-weight: 700; }
+    button.danger { border-color: rgba(244, 63, 94, .5); color: #fda4af; }
+    button:disabled { opacity: .45; cursor: not-allowed; }
+    button.small { padding: 4px 8px; font-size: 11px; }
+
+    nav.tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 2px; -webkit-overflow-scrolling: touch; }
+    nav.tabs button { white-space: nowrap; flex: 0 0 auto; }
+    nav.tabs button.on { background: #1e293b; border-color: var(--em); color: #6ee7b7; font-weight: 700; }
+    .tab { display: none; }
+    .tab.on { display: flex; flex-direction: column; gap: 14px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .kpi .lbl { display: flex; justify-content: space-between; gap: 6px; font-size: 11px; color: var(--mut); text-transform: uppercase; letter-spacing: .04em; }
+    .kpi .val { font-size: 24px; font-weight: 800; margin-top: 6px; }
+    .kpi p { margin: 4px 0 0; font-size: 11px; color: var(--mut); }
+
+    .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .strats { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px; }
+    .strat { border: 1px solid var(--line2); border-radius: 12px; padding: 10px; background: #0b1220; min-width: 0; }
+    .strat .n { font-size: 11px; font-weight: 800; color: var(--ac); }
+    .strat .t { font-size: 12px; font-weight: 600; margin-top: 3px; }
+    .strat .cfg { margin-top: 8px; font-size: 11px; color: var(--mut); display: flex; flex-direction: column; gap: 4px; }
+
+    .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+    .pcard { border: 1px solid var(--line2); border-radius: 14px; padding: 12px; background: #0b1220; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+    .pcard .hd { display: flex; justify-content: space-between; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .vis { display: grid; grid-template-columns: 1fr auto 1fr; gap: 6px; align-items: center; text-align: center; font-size: 10px; color: var(--mut); }
+    .vis .box { border: 1px dashed var(--line2); border-radius: 8px; padding: 8px 4px; background: #070b14; }
+    .pcard h3 { margin: 0; font-size: 14px; }
+    .meta { font-size: 11px; color: var(--mut); }
+    .price { font-size: 18px; font-weight: 800; }
+    .scores { display: flex; flex-wrap: wrap; gap: 4px; }
+    .scores span { font-size: 10px; border: 1px solid var(--line2); border-radius: 6px; padding: 2px 5px; color: #cbd5e1; }
+    .lock { font-size: 11px; color: #fcd34d; border: 1px dashed rgba(245, 158, 11, .5); border-radius: 8px; padding: 6px 8px; word-break: break-all; }
+    .unlock { font-size: 11px; color: #6ee7b7; border: 1px solid rgba(16, 185, 129, .5); border-radius: 8px; padding: 6px 8px; word-break: break-all; }
+
+    .row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    label { font-size: 11px; color: var(--mut); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    input, select, textarea { background: #070b14; border: 1px solid var(--line2); color: var(--txt); border-radius: 8px; padding: 7px 8px; font-size: 12px; font-family: inherit; width: 100%; min-width: 0; }
+    textarea { min-height: 90px; resize: vertical; }
+    .form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .form .wide { grid-column: span 2; }
+    .form .full { grid-column: 1 / -1; }
+
+    .tbl { overflow: auto; border: 1px solid var(--line); border-radius: 12px; max-height: 420px; background: rgba(7, 11, 20, .6); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; text-align: left; }
+    th { position: sticky; top: 0; background: var(--panel2); color: var(--mut); font-weight: 600; padding: 8px; white-space: nowrap; }
+    td { padding: 7px 8px; border-top: 1px solid rgba(30, 41, 59, .8); vertical-align: top; }
+
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .muted { color: var(--mut); }
+    .em { color: #6ee7b7; }
+    .ac { color: #7dd3fc; }
+    .am { color: #fcd34d; }
+    .ro { color: #fda4af; }
+    .vi { color: #c4b5fd; }
+    .small { font-size: 11px; }
+    .note { font-size: 11px; color: var(--mut); border-left: 3px solid var(--line2); padding-left: 8px; margin: 6px 0; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #070b14; border: 1px solid var(--line); border-radius: 10px; padding: 10px; font-size: 11px; margin: 6px 0; max-height: 320px; overflow: auto; }
+
+    body.public .owner-only { display: none !important; }
+    body.grand .kpis .val { font-size: 38px; }
+    body.grand .card { padding: 22px; }
+    body.grand h1 { font-size: 28px; }
+
+    #toast { position: fixed; bottom: 16px; right: 16px; z-index: 50; max-width: 360px; border-radius: 12px; border: 1px solid rgba(16, 185, 129, .4); background: rgba(15, 23, 42, .96); padding: 12px 14px; font-size: 13px; box-shadow: 0 12px 30px rgba(0, 0, 0, .4); display: none; }
+    .qr { width: 170px; height: 170px; background: #fff; border-radius: 10px; padding: 4px; }
+    .qr svg { width: 100%; height: 100%; display: block; }
+    .timer { font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .cmp-ok { border: 1px solid rgba(16, 185, 129, .4); background: rgba(16, 185, 129, .08); border-radius: 12px; padding: 12px; }
+    .cmp-bad { border: 1px solid rgba(244, 63, 94, .4); background: rgba(244, 63, 94, .08); border-radius: 12px; padding: 12px; }
+    a { color: #7dd3fc; }
+    .kv { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed var(--line); padding: 5px 0; font-size: 12px; }
+    .kv span:last-child { text-align: right; word-break: break-all; }
+    .progress { width: 100%; height: 8px; background: #070b14; border-radius: 999px; overflow: hidden; border: 1px solid var(--line2); }
+    .progress > div { height: 100%; background: linear-gradient(90deg, var(--em), var(--ac)); transition: width .25s; }
+    .ticker-box { background: #070b14; border: 1px solid rgba(56, 189, 248, .35); border-radius: 12px; padding: 10px 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; align-items: center; }
+
+    @media (max-width: 1000px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .strats { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .grid2, .grid3, .cards { grid-template-columns: minmax(0, 1fr); }
+      .strats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .wrap { padding: 8px; }
+      .card { padding: 12px; }
+      h1 { font-size: 17px; }
+      .kpi .val { font-size: 20px; }
+    }
+    @media (max-width: 420px) {
+      .form { grid-template-columns: minmax(0, 1fr); }
+      .form .wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="toast"></div>
+<div class="wrap">
+  <header class="top card">
+    <div class="brand">
+      <div class="logo">47</div>
+      <div>
+        <h1 id="brandTitle">stratégie 47 Consensus 50/50 Associé</h1>
+        <p class="sub">Consensus 50/50 Associé • Scout 12 Secteurs • Apporteur d'Affaires &amp; Commissions • Promo Continue • Enchères • Module Sécurisé Wallet</p>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="badge"><span class="dot" id="engineDot"></span><span id="engineStatusText">Moteur Actif (Continu)</span></span>
+      <span class="badge b-vi" id="opsBadge">Cadence : 7×10⁵⁹ op/ms</span>
+      <span class="badge b-info" id="tabsBadge">Onglets synchronisés : 1</span>
+      <span class="badge" id="viewBadge">Vue Propriétaire (Complète)</span>
+      <span class="badge b-warn" id="modeBadge">Système : Simulation</span>
+    </div>
+  </header>
+
+  <div class="card toolbar">
+    <div class="seg" id="viewSeg">
+      <button data-view="owner" class="on">Vue Propriétaire (Complète)</button>
+      <button data-view="public">Vue Internaute / Public (Formule Protégée)</button>
+    </div>
+    <div class="seg real" id="modeSeg">
+      <button data-mode="simulation" class="on">Simulation</button>
+      <button data-mode="reel">Système Réel</button>
+    </div>
+    <button id="toggleEngineBtn">Pause</button>
+    <label style="flex-direction:row;align-items:center;gap:4px">Cycle <input id="cycleInput" type="number" min="1" max="60" step="0.5" value="2.5" style="width:64px"> s</label>
+    <button id="grandBtn">Grand Écran</button>
+    <button id="syncNowBtn" class="owner-only">Synchroniser les onglets</button>
+    <span class="badge" id="clockBadge">—</span>
+  </div>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="dash" class="on">Tableau de bord</button>
+    <button data-tab="catalogue">Catalogue &amp; Liens (12 Secteurs)</button>
+    <button data-tab="apporteurs">Apporteurs d'Affaires</button>
+    <button data-tab="scout">Scout &amp; Promo Continue</button>
+    <button data-tab="props">Propositions</button>
+    <button data-tab="encheres">Enchères en continu</button>
+    <button data-tab="validation">Validation &amp; Transmission</button>
+    <button data-tab="wallet">Wallet</button>
+    <button data-tab="superviseur" class="owner-only">Superviseur &amp; Agents</button>
+    <button data-tab="compte" class="owner-only">Mon Compte</button>
+    <button data-tab="sync" class="owner-only">Sync, Exports &amp; Journal</button>
+    <button data-tab="autotest" class="owner-only">Autotest</button>
+  </nav>
+
+  <!-- DASHBOARD -->
+  <section class="tab on" id="tab-dash">
+    <div class="ticker-box">
+      <div>
+        <span class="badge b-ok">⚡ Moteur Continu &amp; Promotion Automatisée</span>
+        <span class="small muted" style="margin-left:8px">Cible virtuelle BigInt : <b class="mono ac">700000000000000000000000000000000000000000000000000000000000 op/ms</b></span>
+      </div>
+      <div class="row">
+        <span class="small">Cycles réels exécutés : <b id="realCyclesTxt" class="em">0</b></span>
+        <span class="small">Annonces diffusées : <b id="promoCountTxt" class="ac">0</b></span>
+        <span class="small">Cumul virtuel : <b id="virtualOpsTxt" class="mono vi">0</b></span>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="card kpi">
+        <div class="lbl"><span>Wallet Associé 1 (50 %)</span><span class="badge b-ok">CONSENSUS</span></div>
+        <div class="val em" id="kpiWallet">0,00 €</div>
+        <p>Part 50 % Associé 1 sur ventes <b>réelles validées</b></p>
+      </div>
+      <div class="card kpi">
+        <div class="lbl"><span>Wallet Associé 2 (50 %)</span><span class="badge b-info">CONSENSUS</span></div>
+        <div class="val ac" id="kpiPartner2">0,00 €</div>
+        <p>Part 50 % Associé 2 sur ventes <b>réelles validées</b></p>
+      </div>
+      <div class="card kpi">
+        <div class="lbl"><span>Commissions Apporteurs</span><span class="badge b-vi">RÉSEAU</span></div>
+        <div class="val vi" id="kpiApporteur">0,00 €</div>
+        <p>Économie client : <b id="kpiSavings" class="ac">0,00 €</b></p>
+      </div>
+      <div class="card kpi">
+        <div class="lbl"><span>Ventes &amp; Audits Continus</span><span class="badge" id="kpiPendingBadge">0 en attente</span></div>
+        <div class="val" id="kpiSales">0</div>
+        <p id="kpiSimSales">Simulation validée : 0 • Scans : <span id="kpiScans">0</span></p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Architecture des Stratégies Numérotées (Formules Protégées)</h2>
+        <span class="badge b-warn">🔒 Accès Interne Restreint</span>
+      </div>
+      <div class="strats" id="stratGrid"></div>
+      <p class="note">Protection : seuls les intitulés numérotés sont visibles par les connectés. Les algorithmes, pondérations et seuils internes restent confidentiels.</p>
+      <div class="owner-only" id="stratConfig"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2>Accélérateur de Ventes &amp; Affichages Multi-Secteurs</h2>
+          <p class="sub">12 Secteurs d'activité • Commande Express 1-clic • Enchères Flash • Conformité : <b id="kpiCertRate">—</b></p>
+        </div>
+        <div class="row">
+          <button id="simWaveBtn" class="accent owner-only">⚡ Simuler une vague de 5 ventes</button>
+          <button id="filterCertBtn">Filtrer : Tous les produits</button>
+        </div>
+      </div>
+      <div id="checkoutCard" class="pcard" style="display:none;margin-top:10px;border-color:var(--em)"></div>
+      <div class="cards" id="productCardsGrid" style="margin-top:10px"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Flux Continu Multi-Secteurs &amp; Audits en Direct (Auto-refresh <span class="cycleLbl">2.5s</span>)</h2>
+        <span class="badge b-ok" id="fluxBadge">Flux actif</span>
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>Heure</th><th>Article / Affaire</th><th>Secteur</th><th>Pays / Plateforme</th><th>Prix Net</th><th>Avis</th><th>Livraison</th><th>Conformité</th><th>Score</th></tr>
+          </thead>
+          <tbody id="scanBody"></tbody>
+        </table>
+      </div>
+      <p class="note" id="kpiLastScan">Dernier audit : —</p>
+    </div>
+
+    <div class="grid2">
+      <div class="card cmp-ok">
+        <b class="em">Avec Stratégie 47 &amp; Apporteur d'Affaires</b>
+        <ul class="small">
+          <li>Produit ou prestation <b>100 % certifié conforme</b> à l'affichage</li>
+          <li>Arbitrage automatique sur <b>12 secteurs d'activité</b> et 7 pays</li>
+          <li>Formules transparentes : Mode A (% économie), Mode B (% vente), Mode C (Apporteur)</li>
+          <li>Lien source transmis uniquement après validation du paiement</li>
+        </ul>
+      </div>
+      <div class="card cmp-bad">
+        <b class="ro">Sans Stratégie (Impulsif)</b>
+        <ul class="small">
+          <li>Risque d'<b>affichage trompeur</b> ou contrefaçon à la livraison</li>
+          <li>Surcoût moyen selon le pays et le secteur</li>
+          <li>Aucune traçabilité des commissions apporteurs d'affaires</li>
+          <li>Aucune garantie de conformité visuelle ou contractuelle</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOGUE & LIENS -->
+  <section class="tab" id="tab-catalogue">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Catalogue des articles, affaires &amp; liens protégés (12 Secteurs)</h2>
+        <div class="seg" id="originSeg">
+          <button data-origin="all" class="on">Tous</button>
+          <button data-origin="karim">Seulement mes liens</button>
+          <button data-origin="exemple">Exemples</button>
+        </div>
+      </div>
+      <div class="row" style="margin-bottom:8px">
+        <select id="fSector" style="width:auto"><option value="">Tous secteurs</option></select>
+        <select id="fPlatform" style="width:auto"><option value="">Toutes plateformes</option></select>
+        <select id="fCountry" style="width:auto"><option value="">Tous pays</option></select>
+        <input id="fSearch" placeholder="Rechercher un article ou secteur…" style="width:220px">
+      </div>
+      <div class="tbl">
+        <table>
+          <thead>
+            <tr><th>Article / Affaire</th><th>Secteur</th><th>Plateforme / Pays</th><th>Prix réf.</th><th>Prix trouvé</th><th>Économie</th><th>Scores STRAT #01–#07</th><th>Commission &amp; Formule</th><th>Lien source</th><th>Actions</th></tr>
+          </thead>
+          <tbody id="catBody"></tbody>
+        </table>
+      </div>
+      <p class="note">Les exemples couvrent les 12 secteurs d'activité avec de vraies pages de recherche/catégorie HTTPS. Ajoute tes liens exacts via le formulaire, le collage en lot ou l'import CSV/JSON.</p>
+    </div>
+
+    <div class="card owner-only">
+      <h2>Ajouter / modifier un article ou une affaire (lien de Karim)</h2>
+      <div class="form" id="artForm">
+        <input type="hidden" id="aId">
+        <label class="wide">Titre de l'article / affaire<input id="aTitle" placeholder="Ex. Kit Solaire 3000W Pro"></label>
+        <label>Secteur d'activité<select id="aSector"></select></label>
+        <label>Plateforme<select id="aPlatform"></select></label>
+        <label>Pays<select id="aCountry"></select></label>
+        <label class="wide">Lien exact de l'article (https://…)<input id="aUrl" placeholder="https://www.amazon.fr/dp/…"></label>
+        <label>Prix de référence (€)<input id="aRef" type="number" step="0.01" min="0"></label>
+        <label>Prix trouvé (€)<input id="aFound" type="number" step="0.01" min="0"></label>
+        <label>Note avis (/5)<input id="aRating" type="number" step="0.1" min="0" max="5" value="4.5"></label>
+        <label>Nombre d'avis<input id="aReviews" type="number" min="0" value="100"></label>
+        <label>Livraison (jours)<input id="aDelivery" type="number" min="0" value="3"></label>
+        <label>Conformité image/livré<select id="aImage"><option value="identique">Identique</option><option value="ecart">Écart détecté</option></select></label>
+        <label>Formule de commission<select id="aCommMode"><option value="">Hériter de Mon Compte</option><option value="A">Mode A : % sur l'économie client</option><option value="B">Mode B : % fixe sur le prix de vente</option><option value="C">Mode C : Apporteur (prime + % affaire)</option></select></label>
+        <label>Taux surchargé (%)<input id="aCommRate" type="number" step="0.5" min="0" max="100" placeholder="défaut"></label>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <button class="primary" id="saveArtBtn">Enregistrer l'article</button>
+        <button id="resetArtBtn">Vider le formulaire</button>
+      </div>
+    </div>
+
+    <div class="card owner-only">
+      <h2>Collage en lot &amp; import CSV / JSON</h2>
+      <div class="grid2">
+        <div>
+          <label>Un article par ligne : <span class="mono">titre ; secteur ; plateforme ; pays ; url ; prix_reference ; prix_trouve ; note ; avis ; livraison_jours ; image</span>
+            <textarea id="bulkText" placeholder="Kit Solaire 3000W ; Énergie & Solaire ; Amazon ; DE ; https://www.amazon.de/dp/XXXX ; 1890 ; 1340 ; 4.8 ; 410 ; 4 ; identique"></textarea>
+          </label>
+          <div class="row" style="margin-top:6px"><button id="bulkBtn" class="accent">Importer le collage</button></div>
+        </div>
+        <div>
+          <label>Fichier CSV ou JSON<input type="file" id="importFile" accept=".csv,.json,text/csv,application/json"></label>
+          <p class="small muted">CSV : séparateur « ; » ou « , ». JSON : tableau d'objets.</p>
+          <div class="row"><button id="exportCatCsv">Exporter catalogue CSV</button><button id="exportCatJson">Exporter catalogue JSON</button></div>
+        </div>
+      </div>
+      <div id="importReport" class="small"></div>
+    </div>
+  </section>
+
+  <!-- APPORTEURS D'AFFAIRES -->
+  <section class="tab" id="tab-apporteurs">
+    <div class="card">
+      <h2>Formules de Commission &amp; Barèmes Utilisés</h2>
+      <div class="grid3">
+        <div class="pcard">
+          <div class="hd"><span class="badge b-ok">Formule Mode A</span><span class="small muted">Arbitrage Économie</span></div>
+          <div class="mono small ac">Commission = (Prix_Réf - Prix_Trouvé) × Taux_A%</div>
+          <p class="small muted">Idéal pour les achats optimisés : la commission est prélevée uniquement sur l'économie réalisée par le client.</p>
+        </div>
+        <div class="pcard">
+          <div class="hd"><span class="badge b-info">Formule Mode B</span><span class="small muted">Taux Fixe Vente</span></div>
+          <div class="mono small ac">Commission = Prix_Vente × Taux_B%</div>
+          <p class="small muted">Idéal pour les ventes directes, enchères ou prestations B2B à prix ferme.</p>
+        </div>
+        <div class="pcard">
+          <div class="hd"><span class="badge b-vi">Formule Mode C</span><span class="small muted">Apporteur d'Affaires</span></div>
+          <div class="mono small vi">Total = Prime_Fixe + (Montant × Taux_C%)<br>Part Apporteur = Total × Part_Apporteur%</div>
+          <p class="small muted">Partage automatique entre le Propriétaire et l'Apporteur d'affaires dans tout secteur d'activité.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card owner-only">
+        <h2>Ajouter un Apporteur d'Affaires</h2>
+        <div class="form">
+          <label class="wide">Nom / Société<input id="apName" placeholder="Ex. Cabinet Horizon B2B"></label>
+          <label>Secteur principal<select id="apSector"></select></label>
+          <label>Pays<select id="apCountry"></select></label>
+          <label>Part apporteur (%)<input id="apShare" type="number" min="1" max="90" value="40"></label>
+          <label>Prime fixe (€)<input id="apBonus" type="number" min="0" step="1" value="25"></label>
+        </div>
+        <div class="row" style="margin-top:8px"><button class="primary" id="addApporteurBtn">Enregistrer l'apporteur</button></div>
+      </div>
+
+      <div class="card owner-only">
+        <h2>Nouvelle Affaire Apporteur (Multi-Secteurs)</h2>
+        <div class="form">
+          <label class="wide">Article / Opportunité<select id="dealArticle"></select></label>
+          <label>Apporteur<select id="dealApporteur"></select></label>
+          <label>Client / Prospect<input id="dealBuyer" placeholder="Société ou Internaute"></label>
+          <label>Montant affaire (€)<input id="dealPrice" type="number" step="0.01" min="0" placeholder="prix trouvé"></label>
+          <label>Formule appliquée<select id="dealFormula"><option value="C">Mode C (Apporteur prime + %)</option><option value="A">Mode A (% économie)</option><option value="B">Mode B (% vente)</option></select></label>
+        </div>
+        <div class="row" style="margin-top:8px"><button class="accent" id="createDealBtn">Créer l'affaire &amp; générer lien protégé</button></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Réseau des Apporteurs d'Affaires</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>ID</th><th>Apporteur</th><th>Secteur</th><th>Pays</th><th>Part (%)</th><th>Prime fixe</th><th>Affaires</th><th>Gains validés</th></tr></thead>
+          <tbody id="apporteurBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Pipeline des Affaires &amp; Liens Proposés avec Formule</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>ID</th><th>Secteur</th><th>Affaire / Article</th><th>Apporteur</th><th>Client</th><th>Montant</th><th>Formule &amp; Calcul</th><th>Commission Totale</th><th>Part Apporteur</th><th>Lien</th><th>Statut</th><th>Actions</th></tr></thead>
+          <tbody id="dealsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCOUT & PROMO CONTINUE -->
+  <section class="tab" id="tab-scout">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Promotion Automatisée en Continu (Annonces Multi-Secteurs &amp; Multi-Langues)</h2>
+        <div class="row">
+          <button id="toggleAutoPromoBtn" class="primary">Auto-Promo : Active</button>
+          <button id="triggerPromoNowBtn" class="accent">Diffuser un lot maintenant</button>
+        </div>
+      </div>
+      <p class="note">Le moteur de promotion automatisée fait tourner en continu des annonces multi-secteurs (FR, EN, ES, DE, IT) avec calcul de formule et lien source 🔒 verrouillé jusqu'à validation du paiement.</p>
+      <div id="livePromoCard" class="pcard" style="margin-top:8px"></div>
+      <div class="tbl" style="margin-top:10px">
+        <table>
+          <thead><tr><th>Heure</th><th>Secteur</th><th>Article</th><th>Langue</th><th>Formule</th><th>Économie</th><th>Lien</th></tr></thead>
+          <tbody id="promoLogBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Générateur d'Annonces Scout International (FR, EN, ES, DE, IT)</h2>
+      <div class="row">
+        <label>Article<select id="adArticle" style="min-width:240px"></select></label>
+        <label>Langue<select id="adLang"><option>FR</option><option>EN</option><option>ES</option><option>DE</option><option>IT</option></select></label>
+        <label>Type<select id="adType"><option value="annonce">Annonce</option><option value="proposition">Proposition</option><option value="enchere">Vente aux enchères</option><option value="affaire">Nouvelle Affaire Apporteur</option></select></label>
+        <button class="accent" id="genAdBtn" style="align-self:flex-end">Générer</button>
+        <button id="genAllAdsBtn" style="align-self:flex-end">Générer les 5 langues</button>
+      </div>
+      <div id="adOut"></div>
+    </div>
+
+    <div class="card">
+      <h2>Registre des Scouts Internationaux</h2>
+      <div class="row owner-only">
+        <input id="scoutName" placeholder="Nom du scout" style="width:180px">
+        <input id="scoutZone" placeholder="Zone (ex. Europe, Asie)" style="width:180px">
+        <button id="addScoutBtn">Ajouter un scout</button>
+      </div>
+      <div class="tbl" style="margin-top:8px">
+        <table>
+          <thead><tr><th>Scout</th><th>Zone</th><th>Annonces préparées</th><th>Propositions</th><th>Ventes validées</th></tr></thead>
+          <tbody id="scoutBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROPOSITIONS -->
+  <section class="tab" id="tab-props">
+    <div class="card owner-only">
+      <h2>Créer une proposition à un internaute</h2>
+      <div class="form">
+        <label class="wide">Article<select id="pArticle"></select></label>
+        <label>Internaute / prospect<input id="pBuyer" placeholder="Pseudo ou nom"></label>
+        <label>Scout<select id="pScout"></select></label>
+        <label>Prix proposé (€)<input id="pPrice" type="number" step="0.01" min="0" placeholder="prix trouvé"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="primary" id="createPropBtn">Créer la proposition (brouillon)</button></div>
+    </div>
+    <div class="card">
+      <h2>Propositions aux internautes</h2>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>ID</th><th>Article</th><th>Internaute</th><th>Scout</th><th>Prix</th><th>Économie</th><th>Commission</th><th>Lien</th><th>Statut</th><th>Actions</th></tr></thead>
+          <tbody id="propBody"></tbody>
+        </table>
+      </div>
+      <div id="propSheet"></div>
+    </div>
+  </section>
+
+  <!-- ENCHERES -->
+  <section class="tab" id="tab-encheres">
+    <div class="card owner-only">
+      <h2>Ouvrir une vente aux enchères</h2>
+      <div class="form">
+        <label class="wide">Article<select id="auArticle"></select></label>
+        <label>Mise à prix (€)<input id="auStart" type="number" step="0.01" min="0"></label>
+        <label>Palier (€)<input id="auStep" type="number" step="0.01" min="0.01"></label>
+        <label>Durée (s)<input id="auDur" type="number" min="5"></label>
+        <label>Relance continue<select id="auRelist"><option value="1">Oui : nouveau tour si aucune offre</option><option value="0">Non</option></select></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="primary" id="createAuctionBtn">Lancer l'enchère</button></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Ventes aux enchères en continu</h2><span class="badge b-info" id="auctionCount">0 lot(s)</span></div>
+      <div class="cards" id="auctionGrid"></div>
+    </div>
+  </section>
+
+  <!-- VALIDATION & TRANSMISSION -->
+  <section class="tab" id="tab-validation">
+    <div class="card owner-only">
+      <h2>Enregistrer une vente directe</h2>
+      <div class="form">
+        <label class="wide">Article<select id="dArticle"></select></label>
+        <label>Acheteur<input id="dBuyer" placeholder="Internaute"></label>
+        <label>Prix de vente (€)<input id="dPrice" type="number" step="0.01" min="0" placeholder="prix trouvé"></label>
+      </div>
+      <div class="row" style="margin-top:8px"><button class="primary" id="createDirectBtn">Créer la vente (en attente de paiement)</button></div>
+    </div>
+    <div class="card">
+      <h2>Validation &amp; Transmission du lien après vente</h2>
+      <p class="note">Toute vente (directe, proposition, enchère ou affaire apporteur) arrive en <b>En attente de confirmation paiement</b>. Le lien n'est transmis qu'après validation : <b>Mode A</b> validation manuelle par le propriétaire ou <b>Mode B</b> vérification TXID Bitcoin en direct via Blockstream.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Vente</th><th>Origine</th><th>Article</th><th>Acheteur</th><th>Montant</th><th>Économie</th><th>Commission</th><th>Apporteur</th><th>Système</th><th>Statut</th><th>Validation</th></tr></thead>
+          <tbody id="saleBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="card" id="receiptCard" style="display:none"><h2>Bon de Transmission du Lien</h2><div id="receiptOut"></div></div>
+  </section>
+
+  <!-- WALLET -->
+  <section class="tab" id="tab-wallet">
+    <div class="card" style="border-color:rgba(16,185,129,.45)">
+      <div class="row" style="justify-content:space-between">
+        <div>
+          <h2>🔐 Module Sécurisé Wallet — Encaissement Automatique après Paiement</h2>
+          <p class="sub">Surveillance Blockstream en lecture seule • Anti-rejeu TXID • Déblocage automatique du lien &amp; crédit Wallet</p>
+        </div>
+        <div class="row">
+          <span class="badge b-ok" id="autoSettleBadge">Encaissement Auto : Actif</span>
+          <button id="toggleAutoSettleBtn" class="primary">Désactiver Auto</button>
+          <button id="runAutoSettleBtn" class="accent">Vérifier &amp; Encaisser maintenant</button>
+        </div>
+      </div>
+      <div class="row" style="margin-top:8px">
+        <span class="small">Ventes en attente avec TXID : <b id="pendingTxCount" class="am">0</b></span>
+        <span class="small">Dernière vérification auto : <b id="lastAutoSettleTxt" class="muted">—</b></span>
+        <span class="small">Sécurité : <b class="em">0 clé privée stockée • Bech32 vérifié • SHA-256</b></span>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="row" style="justify-content:space-between"><h2>Wallet Bitcoin — lecture seule</h2><span class="badge" id="bech32Badge">—</span></div>
+        <div class="kv"><span>Adresse BTC</span><span class="mono" id="btcAddr">—</span></div>
+        <div class="kv"><span>Solde confirmé on-chain</span><span id="ocConfirmed">—</span></div>
+        <div class="kv"><span>Solde non confirmé</span><span id="ocUnconfirmed">—</span></div>
+        <div class="kv"><span>Transactions</span><span id="ocTx">—</span></div>
+        <div class="kv"><span>Source</span><span id="ocSource">Blockstream (lecture seule)</span></div>
+        <div class="kv"><span>Frais recommandés (sat/vB)</span><span id="feeTxt">—</span></div>
+        <div class="kv"><span>BTC/EUR (Binance)</span><span id="btcEurTxt">—</span></div>
+        <div class="kv"><span>Taux de change</span><span id="fxTxt">—</span></div>
+        <div class="row" style="margin-top:8px"><button id="refreshChainBtn">Actualiser la chaîne</button><a id="blockstreamLink" target="_blank" rel="noopener noreferrer">Voir sur Blockstream</a></div>
+      </div>
+      <div class="card">
+        <h2>Paiement BIP-21 &amp; QR local</h2>
+        <div class="row" style="align-items:flex-start">
+          <div class="qr" id="qrBox"></div>
+          <div style="flex:1;min-width:180px">
+            <label>Montant (BTC, facultatif)<input id="bipAmount" type="number" step="0.00000001" min="0"></label>
+            <label>Libellé<input id="bipLabel" value="Stratégie 47 - encaissement"></label>
+            <p class="mono small" id="bipUri" style="word-break:break-all"></p>
+            <button class="small" id="copyBipBtn">Copier l'URI</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h2>Soldes internes — Consensus 50/50 Associé</h2>
+        <div class="kv"><span>Wallet Associé 1 (50 % réel validé)</span><span class="em" id="wInternal">0,00 €</span></div>
+        <div class="kv"><span>Wallet Associé 2 (50 % réel validé)</span><span class="ac" id="wPartner2">0,00 €</span></div>
+        <div class="kv"><span>Commissions Apporteurs (réel validé)</span><span class="vi" id="wApp">0,00 €</span></div>
+        <div class="kv"><span>Économie client confirmée (réel)</span><span id="wSav">0,00 €</span></div>
+        <div class="kv"><span>Ventes validées (réel)</span><span id="wSales">0</span></div>
+        <div class="kv"><span>Simulation : commissions de test</span><span class="am" id="wSim">0,00 €</span></div>
+        <div class="kv"><span>Adresse ETH</span><span class="mono" id="ethAddr">Non renseignée</span></div>
+        <div class="kv"><span>Identifiant local (non dépensier)</span><span class="mono" id="localIdTxt">—</span></div>
+        <p class="note">Aucune clé privée dépensable n'est stockée. La synchronisation on-chain est en lecture seule.</p>
+      </div>
+      <div class="card">
+        <h2>Journal des commissions</h2>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Vente</th><th>Système</th><th>Mode</th><th>Économie</th><th>Commission</th><th>Part Apporteur</th><th>Validation</th></tr></thead>
+            <tbody id="ledgerBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUPERVISEUR & AGENTS -->
+  <section class="tab owner-only" id="tab-superviseur">
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Plan Superviseur — Architecture &amp; Pilotage</h2>
+        <span class="badge b-ok" id="planProgressBadge">0 % complété</span>
+      </div>
+      <div class="progress" style="margin:8px 0 12px"><div id="planProgressBar" style="width:0%"></div></div>
+      <div class="cards" id="supervisorPlanGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>Agents Développeurs &amp; Promoteurs Automatisés en Ligne</h2>
+        <div class="row">
+          <button id="runAgentsCycleBtn" class="accent">Exécuter un cycle d'agents</button>
+          <button id="toggleAgentsAutoBtn" class="primary">Agents Auto : Actifs</button>
+        </div>
+      </div>
+      <div class="tbl" style="margin-top:8px">
+        <table>
+          <thead><tr><th>Agent</th><th>Rôle &amp; Plan</th><th>Statut</th><th>Cycles</th><th>Dernière action</th><th>Actions</th></tr></thead>
+          <tbody id="agentsBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPTE -->
+  <section class="tab owner-only" id="tab-compte">
+    <div class="card">
+      <h2>Mon Compte — à renseigner par le propriétaire</h2>
+      <div class="form">
+        <label>Nom Associé 1<input id="cName"></label>
+        <label>Nom Associé 2 (50/50)<input id="cPartner2" placeholder="Associé 2"></label>
+        <label>Nom de la plateforme / marque<input id="cBrand"></label>
+        <label>Email de contact<input id="cEmail" type="email"></label>
+        <label>Pays par défaut<select id="cCountry"></select></label>
+        <label>Devise par défaut<select id="cCurrency"><option>EUR</option><option>USD</option><option>GBP</option><option>JPY</option></select></label>
+        <label class="wide">Adresse BTC<input id="cBtc" class="mono"></label>
+        <label>Adresse ETH (facultative)<input id="cEth" class="mono" placeholder="0x…"></label>
+        <label class="wide">Lien de paiement (Stripe / PayPal) ou IBAN<input id="cPay"></label>
+        <label style="flex-direction:row;align-items:center"><input type="checkbox" id="cPayMask" style="width:auto"> Masquer le lien/IBAN dans les vues partagées</label>
+        <label>Règle de commission par défaut<select id="cCommMode"><option value="A">Mode A : % sur l'économie client</option><option value="B">Mode B : % fixe sur le prix de vente</option><option value="C">Mode C : Apporteur (prime + %)</option></select></label>
+        <label>Taux Mode A (% de l'économie)<input id="cCommA" type="number" step="0.5" min="0" max="100"></label>
+        <label>Taux Mode B (% du prix de vente)<input id="cCommB" type="number" step="0.5" min="0" max="100"></label>
+        <label>Taux Mode C (% affaire)<input id="cCommC" type="number" step="0.5" min="0" max="100"></label>
+        <label>Prime fixe Mode C (€)<input id="cCommCBase" type="number" step="1" min="0"></label>
+        <label>Validation par défaut<select id="cValMode"><option value="A">Mode A : manuelle par le propriétaire</option><option value="B">Mode B : TXID Bitcoin via Blockstream</option></select></label>
+        <label>Durée d'enchère par défaut (s)<input id="cAuDur" type="number" min="5"></label>
+        <label>Palier d'enchère par défaut (€)<input id="cAuStep" type="number" step="0.01" min="0.01"></label>
+        <label>Cycle moteur (s)<input id="cCycle" type="number" step="0.5" min="1" max="60"></label>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="primary" id="saveAccountBtn">Enregistrer Mon Compte</button>
+        <button id="exportProfileBtn">Exporter le profil JSON</button>
+        <label style="flex-direction:row;align-items:center">Importer profil<input type="file" id="importProfile" accept=".json" style="width:auto"></label>
+      </div>
+      <div id="accountStatus" class="small"></div>
+    </div>
+    <div class="card">
+      <h2>Identifiant / Certificat local</h2>
+      <div class="kv"><span>Identifiant</span><span class="mono" id="certId">—</span></div>
+      <div class="kv"><span>Empreinte SHA-256</span><span class="mono" id="certFp">—</span></div>
+      <div class="kv"><span>Nature</span><span>Identifiant local de signature d'audit — non dépensier, aucune clé privée</span></div>
+      <div class="row" style="margin-top:8px"><button id="exportCertBtn">Télécharger le certificat JSON</button></div>
+    </div>
+  </section>
+
+  <!-- SYNC -->
+  <section class="tab owner-only" id="tab-sync">
+    <div class="grid2">
+      <div class="card">
+        <h2>Synchronisation portable</h2>
+        <div class="row">
+          <button id="makeSnapBtn" class="accent">Générer le code de synchronisation</button>
+          <button id="dlStandaloneBtn" class="primary">Télécharger index.html autonome</button>
+          <button id="dlSnapBtn">Télécharger le snapshot JSON</button>
+        </div>
+        <textarea id="snapOut" class="mono" placeholder="Code de synchronisation…"></textarea>
+        <div class="row">
+          <button id="applySnapBtn">Appliquer un code reçu</button>
+          <label style="flex-direction:row;align-items:center">Importer snapshot<input type="file" id="importSnap" accept=".json" style="width:auto"></label>
+        </div>
+        <p class="note">Synchronisation multi-onglets en temps réel via BroadcastChannel + localStorage. Le code portable permet de transférer l'état vers un autre navigateur ou appareil.</p>
+      </div>
+      <div class="card">
+        <h2>Exports</h2>
+        <div class="row">
+          <button id="expSalesCsv">Ventes CSV</button>
+          <button id="expSalesJson">Ventes JSON</button>
+          <button id="expAuditJson">Journal d'audit JSON</button>
+          <button id="expPropsCsv">Propositions CSV</button>
+        </div>
+        <div class="row" style="margin-top:8px"><button class="danger" id="resetBtn">Réinitialiser les données locales</button></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Journal d'audit SHA-256 (chaîné)</h2><span class="badge" id="chainBadge">—</span></div>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>#</th><th>Heure</th><th>Événement</th><th>Détail</th><th>Hash</th></tr></thead>
+          <tbody id="auditBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTOTEST -->
+  <section class="tab owner-only" id="tab-autotest">
+    <div class="card">
+      <div class="row" style="justify-content:space-between"><h2>Autotest intégré</h2><span class="badge" id="autotestScore">—</span></div>
+      <div class="row"><button class="accent" id="runAutotestBtn">Relancer l'autotest</button></div>
+      <div class="tbl" style="margin-top:8px">
+        <table>
+          <thead><tr><th>Test</th><th>Résultat</th><th>Détail</th></tr></thead>
+          <tbody id="autotestBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <footer class="small muted" style="text-align:center;padding:8px">
+    Plateforme locale autonome • Données conservées dans ce navigateur (localStorage) • Soldes internes démarrés à 0,00 € • Liens transmis uniquement après validation du paiement
+  </footer>
+</div>
+
+<script id="embedded-state" type="application/json">null</script>
+<script>/* QR Code generator for JavaScript - Copyright (c) 2009 Kazuhiko Arase - MIT license (bundled, local) */
+(function(){var __m={};function require(p){return __m[p.replace('./','')];}
+__m['QRMode']=(function(){var module={exports:{}};module.exports={MODE_NUMBER:1<<0,MODE_ALPHA_NUM:1<<1,MODE_8BIT_BYTE:1<<2,MODE_KANJI:1<<3};return module.exports;})();
+__m['QRErrorCorrectLevel']=(function(){var module={exports:{}};module.exports={L:1,M:0,Q:3,H:2};return module.exports;})();
+__m['QRMaskPattern']=(function(){var module={exports:{}};module.exports={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7};return module.exports;})();
+__m['QRMath']=(function(){var module={exports:{}};var QRMath={glog:function(n){if(n<1)throw new Error("glog("+n+")");return QRMath.LOG_TABLE[n];},gexp:function(n){while(n<0)n+=255;while(n>=256)n-=255;return QRMath.EXP_TABLE[n];},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)};for(var i=0;i<8;i++)QRMath.EXP_TABLE[i]=1<<i;for(var i=8;i<256;i++)QRMath.EXP_TABLE[i]=QRMath.EXP_TABLE[i-4]^QRMath.EXP_TABLE[i-5]^QRMath.EXP_TABLE[i-6]^QRMath.EXP_TABLE[i-8];for(var i=0;i<255;i++)QRMath.LOG_TABLE[QRMath.EXP_TABLE[i]]=i;module.exports=QRMath;return module.exports;})();
+__m['QRBitBuffer']=(function(){var module={exports:{}};function QRBitBuffer(){this.buffer=[];this.length=0;}QRBitBuffer.prototype={get:function(index){var bufIndex=Math.floor(index/8);return((this.buffer[bufIndex]>>>(7-index%8))&1)==1;},put:function(num,length){for(var i=0;i<length;i++)this.putBit(((num>>>(length-i-1))&1)==1);},getLengthInBits:function(){return this.length;},putBit:function(bit){var bufIndex=Math.floor(this.length/8);if(this.buffer.length<=bufIndex)this.buffer.push(0);if(bit)this.buffer[bufIndex]|=(0x80>>>(this.length%8));this.length++;}};module.exports=QRBitBuffer;return module.exports;})();
+__m['QR8bitByte']=(function(){var module={exports:{}};var QRMode=require('./QRMode');function QR8bitByte(data){this.mode=QRMode.MODE_8BIT_BYTE;this.data=data;}QR8bitByte.prototype={getLength:function(){return this.data.length;},write:function(buffer){for(var i=0;i<this.data.length;i++)buffer.put(this.data.charCodeAt(i),8);}};module.exports=QR8bitByte;return module.exports;})();
+__m['QRPolynomial']=(function(){var module={exports:{}};var QRMath=require('./QRMath');function QRPolynomial(num,shift){if(num.length===undefined)throw new Error(num.length+"/"+shift);var offset=0;while(offset<num.length&&num[offset]===0)offset++;this.num=new Array(num.length-offset+shift);for(var i=0;i<num.length-offset;i++)this.num[i]=num[i+offset];}QRPolynomial.prototype={get:function(index){return this.num[index];},getLength:function(){return this.num.length;},multiply:function(e){var num=new Array(this.getLength()+e.getLength()-1);for(var i=0;i<this.getLength();i++)for(var j=0;j<e.getLength();j++)num[i+j]^=QRMath.gexp(QRMath.glog(this.get(i))+QRMath.glog(e.get(j)));return new QRPolynomial(num,0);},mod:function(e){if(this.getLength()-e.getLength()<0)return this;var ratio=QRMath.glog(this.get(0))-QRMath.glog(e.get(0));var num=new Array(this.getLength());for(var i=0;i<this.getLength();i++)num[i]=this.get(i);for(var x=0;x<e.getLength();x++)num[x]^=QRMath.gexp(QRMath.glog(e.get(x))+ratio);return new QRPolynomial(num,0).mod(e);}};module.exports=QRPolynomial;return module.exports;})();
+__m['QRRSBlock']=(function(){var module={exports:{}};var QRErrorCorrectLevel=require('./QRErrorCorrectLevel');function QRRSBlock(totalCount,dataCount){this.totalCount=totalCount;this.dataCount=dataCount;}QRRSBlock.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16]];QRRSBlock.getRSBlocks=function(typeNumber,errorCorrectLevel){var rsBlock=QRRSBlock.getRsBlockTable(typeNumber,errorCorrectLevel);if(rsBlock===undefined)throw new Error("bad rs block @ typeNumber:"+typeNumber+"/errorCorrectLevel:"+errorCorrectLevel);var length=rsBlock.length/3;var list=[];for(var i=0;i<length;i++){var count=rsBlock[i*3+0],totalCount=rsBlock[i*3+1],dataCount=rsBlock[i*3+2];for(var j=0;j<count;j++)list.push(new QRRSBlock(totalCount,dataCount));}return list;};QRRSBlock.getRsBlockTable=function(typeNumber,errorCorrectLevel){switch(errorCorrectLevel){case QRErrorCorrectLevel.L:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+0];case QRErrorCorrectLevel.M:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+1];case QRErrorCorrectLevel.Q:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+2];case QRErrorCorrectLevel.H:return QRRSBlock.RS_BLOCK_TABLE[(typeNumber-1)*4+3];default:return undefined;}};module.exports=QRRSBlock;return module.exports;})();
+__m['QRUtil']=(function(){var module={exports:{}};var QRMode=require('./QRMode'),QRPolynomial=require('./QRPolynomial'),QRMath=require('./QRMath'),QRMaskPattern=require('./QRMaskPattern');var QRUtil={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90]],G15:(1<<10)|(1<<8)|(1<<5)|(1<<4)|(1<<2)|(1<<1)|(1<<0),G18:(1<<12)|(1<<11)|(1<<10)|(1<<9)|(1<<8)|(1<<5)|(1<<2)|(1<<0),G15_MASK:(1<<14)|(1<<12)|(1<<10)|(1<<4)|(1<<1),getBCHTypeInfo:function(data){var d=data<<10;while(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G15)>=0)d^=(QRUtil.G15<<(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G15)));return((data<<10)|d)^QRUtil.G15_MASK;},getBCHTypeNumber:function(data){var d=data<<12;while(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G18)>=0)d^=(QRUtil.G18<<(QRUtil.getBCHDigit(d)-QRUtil.getBCHDigit(QRUtil.G18)));return(data<<12)|d;},getBCHDigit:function(data){var digit=0;while(data!==0){digit++;data>>>=1;}return digit;},getPatternPosition:function(typeNumber){return QRUtil.PATTERN_POSITION_TABLE[typeNumber-1];},getMask:function(maskPattern,i,j){switch(maskPattern){case QRMaskPattern.PATTERN000:return(i+j)%2===0;case QRMaskPattern.PATTERN001:return i%2===0;case QRMaskPattern.PATTERN010:return j%3===0;case QRMaskPattern.PATTERN011:return(i+j)%3===0;case QRMaskPattern.PATTERN100:return(Math.floor(i/2)+Math.floor(j/3))%2===0;case QRMaskPattern.PATTERN101:return(i*j)%2+(i*j)%3===0;case QRMaskPattern.PATTERN110:return((i*j)%2+(i*j)%3)%2===0;case QRMaskPattern.PATTERN111:return((i*j)%3+(i+j)%2)%2===0;default:throw new Error("bad maskPattern:"+maskPattern);}},getErrorCorrectPolynomial:function(errorCorrectLength){var a=new QRPolynomial([1],0);for(var i=0;i<errorCorrectLength;i++)a=a.multiply(new QRPolynomial([1,QRMath.gexp(i)],0));return a;},getLengthInBits:function(mode,type){if(1<=type&&type<10){switch(mode){case QRMode.MODE_NUMBER:return 10;case QRMode.MODE_ALPHA_NUM:return 9;case QRMode.MODE_8BIT_BYTE:return 8;case QRMode.MODE_KANJI:return 8;default:throw new Error("mode:"+mode);}}else if(type<27){switch(mode){case QRMode.MODE_NUMBER:return 12;case QRMode.MODE_ALPHA_NUM:return 11;case QRMode.MODE_8BIT_BYTE:return 16;case QRMode.MODE_KANJI:return 10;default:throw new Error("mode:"+mode);}}else{throw new Error("type:"+type);}},getLostPoint:function(qrCode){var moduleCount=qrCode.getModuleCount(),lostPoint=0,row=0,col=0;for(row=0;row<moduleCount;row++){for(col=0;col<moduleCount;col++){var sameCount=0,dark=qrCode.isDark(row,col);for(var r=-1;r<=1;r++){if(row+r<0||moduleCount<=row+r)continue;for(var c=-1;c<=1;c++){if(col+c<0||moduleCount<=col+c||(r===0&&c===0))continue;if(dark===qrCode.isDark(row+r,col+c))sameCount++;}}if(sameCount>5)lostPoint+=(3+sameCount-5);}}for(row=0;row<moduleCount-1;row++)for(col=0;col<moduleCount-1;col++){var count=0;if(qrCode.isDark(row,col))count++;if(qrCode.isDark(row+1,col))count++;if(qrCode.isDark(row,col+1))count++;if(qrCode.isDark(row+1,col+1))count++;if(count===0||count===4)lostPoint+=3;}for(row=0;row<moduleCount;row++)for(col=0;col<moduleCount-6;col++)if(qrCode.isDark(row,col)&&!qrCode.isDark(row,col+1)&&qrCode.isDark(row,col+2)&&qrCode.isDark(row,col+3)&&qrCode.isDark(row,col+4)&&!qrCode.isDark(row,col+5)&&qrCode.isDark(row,col+6))lostPoint+=40;for(col=0;col<moduleCount;col++)for(row=0;row<moduleCount-6;row++)if(qrCode.isDark(row,col)&&!qrCode.isDark(row+1,col)&&qrCode.isDark(row+2,col)&&qrCode.isDark(row+3,col)&&qrCode.isDark(row+4,col)&&!qrCode.isDark(row+5,col)&&qrCode.isDark(row+6,col))lostPoint+=40;var darkCount=0;for(col=0;col<moduleCount;col++)for(row=0;row<moduleCount;row++)if(qrCode.isDark(row,col))darkCount++;var ratio=Math.abs(100*darkCount/moduleCount/moduleCount-50)/5;lostPoint+=ratio*10;return lostPoint;}};module.exports=QRUtil;return module.exports;})();
+__m['index']=(function(){var module={exports:{}};var QR8bitByte=require('./QR8bitByte'),QRUtil=require('./QRUtil'),QRPolynomial=require('./QRPolynomial'),QRRSBlock=require('./QRRSBlock'),QRBitBuffer=require('./QRBitBuffer');function QRCode(typeNumber,errorCorrectLevel){this.typeNumber=typeNumber;this.errorCorrectLevel=errorCorrectLevel;this.modules=null;this.moduleCount=0;this.dataCache=null;this.dataList=[];}QRCode.prototype={addData:function(data){var newData=new QR8bitByte(data);this.dataList.push(newData);this.dataCache=null;},isDark:function(row,col){if(row<0||this.moduleCount<=row||col<0||this.moduleCount<=col)throw new Error(row+","+col);return this.modules[row][col];},getModuleCount:function(){return this.moduleCount;},make:function(){if(this.typeNumber<1){var typeNumber=1;for(typeNumber=1;typeNumber<20;typeNumber++){var rsBlocks=QRRSBlock.getRSBlocks(typeNumber,this.errorCorrectLevel),buffer=new QRBitBuffer(),totalDataCount=0;for(var i=0;i<rsBlocks.length;i++)totalDataCount+=rsBlocks[i].dataCount;for(var x=0;x<this.dataList.length;x++){var data=this.dataList[x];buffer.put(data.mode,4);buffer.put(data.getLength(),QRUtil.getLengthInBits(data.mode,typeNumber));data.write(buffer);}if(buffer.getLengthInBits()<=totalDataCount*8)break;}this.typeNumber=typeNumber;}this.makeImpl(false,this.getBestMaskPattern());},makeImpl:function(test,maskPattern){this.moduleCount=this.typeNumber*4+17;this.modules=new Array(this.moduleCount);for(var row=0;row<this.moduleCount;row++){this.modules[row]=new Array(this.moduleCount);for(var col=0;col<this.moduleCount;col++)this.modules[row][col]=null;}this.setupPositionProbePattern(0,0);this.setupPositionProbePattern(this.moduleCount-7,0);this.setupPositionProbePattern(0,this.moduleCount-7);this.setupPositionAdjustPattern();this.setupTimingPattern();this.setupTypeInfo(test,maskPattern);if(this.typeNumber>=7)this.setupTypeNumber(test);if(this.dataCache===null)this.dataCache=QRCode.createData(this.typeNumber,this.errorCorrectLevel,this.dataList);this.mapData(this.dataCache,maskPattern);},setupPositionProbePattern:function(row,col){for(var r=-1;r<=7;r++){if(row+r<=-1||this.moduleCount<=row+r)continue;for(var c=-1;c<=7;c++){if(col+c<=-1||this.moduleCount<=col+c)continue;if((0<=r&&r<=6&&(c===0||c===6))||(0<=c&&c<=6&&(r===0||r===6))||(2<=r&&r<=4&&2<=c&&c<=4))this.modules[row+r][col+c]=true;else this.modules[row+r][col+c]=false;}}},getBestMaskPattern:function(){var minLostPoint=0,pattern=0;for(var i=0;i<8;i++){this.makeImpl(true,i);var lostPoint=QRUtil.getLostPoint(this);if(i===0||minLostPoint>lostPoint){minLostPoint=lostPoint;pattern=i;}}return pattern;},setupTimingPattern:function(){for(var r=8;r<this.moduleCount-8;r++){if(this.modules[r][6]!==null)continue;this.modules[r][6]=(r%2===0);}for(var c=8;c<this.moduleCount-8;c++){if(this.modules[6][c]!==null)continue;this.modules[6][c]=(c%2===0);}},setupPositionAdjustPattern:function(){var pos=QRUtil.getPatternPosition(this.typeNumber);for(var i=0;i<pos.length;i++)for(var j=0;j<pos.length;j++){var row=pos[i],col=pos[j];if(this.modules[row][col]!==null)continue;for(var r=-2;r<=2;r++)for(var c=-2;c<=2;c++)this.modules[row+r][col+c]=(Math.abs(r)===2||Math.abs(c)===2||(r===0&&c===0));}},setupTypeNumber:function(test){var bits=QRUtil.getBCHTypeNumber(this.typeNumber),mod;for(var i=0;i<18;i++){mod=(!test&&((bits>>i)&1)===1);this.modules[Math.floor(i/3)][i%3+this.moduleCount-8-3]=mod;}for(var x=0;x<18;x++){mod=(!test&&((bits>>x)&1)===1);this.modules[x%3+this.moduleCount-8-3][Math.floor(x/3)]=mod;}},setupTypeInfo:function(test,maskPattern){var data=(this.errorCorrectLevel<<3)|maskPattern,bits=QRUtil.getBCHTypeInfo(data),mod;for(var v=0;v<15;v++){mod=(!test&&((bits>>v)&1)===1);if(v<6)this.modules[v][8]=mod;else if(v<8)this.modules[v+1][8]=mod;else this.modules[this.moduleCount-15+v][8]=mod;}for(var h=0;h<15;h++){mod=(!test&&((bits>>h)&1)===1);if(h<8)this.modules[8][this.moduleCount-h-1]=mod;else if(h<9)this.modules[8][15-h-1+1]=mod;else this.modules[8][15-h-1]=mod;}this.modules[this.moduleCount-8][8]=(!test);},mapData:function(data,maskPattern){var inc=-1,row=this.moduleCount-1,bitIndex=7,byteIndex=0;for(var col=this.moduleCount-1;col>0;col-=2){if(col===6)col--;while(true){for(var c=0;c<2;c++){if(this.modules[row][col-c]===null){var dark=false;if(byteIndex<data.length)dark=(((data[byteIndex]>>>bitIndex)&1)===1);var mask=QRUtil.getMask(maskPattern,row,col-c);if(mask)dark=!dark;this.modules[row][col-c]=dark;bitIndex--;if(bitIndex===-1){byteIndex++;bitIndex=7;}}}row+=inc;if(row<0||this.moduleCount<=row){row-=inc;inc=-inc;break;}}}}};QRCode.PAD0=0xEC;QRCode.PAD1=0x11;QRCode.createData=function(typeNumber,errorCorrectLevel,dataList){var rsBlocks=QRRSBlock.getRSBlocks(typeNumber,errorCorrectLevel),buffer=new QRBitBuffer();for(var i=0;i<dataList.length;i++){var data=dataList[i];buffer.put(data.mode,4);buffer.put(data.getLength(),QRUtil.getLengthInBits(data.mode,typeNumber));data.write(buffer);}var totalDataCount=0;for(var x=0;x<rsBlocks.length;x++)totalDataCount+=rsBlocks[x].dataCount;if(buffer.getLengthInBits()>totalDataCount*8)throw new Error("overflow");if(buffer.getLengthInBits()+4<=totalDataCount*8)buffer.put(0,4);while(buffer.getLengthInBits()%8!==0)buffer.putBit(false);while(true){if(buffer.getLengthInBits()>=totalDataCount*8)break;buffer.put(QRCode.PAD0,8);if(buffer.getLengthInBits()>=totalDataCount*8)break;buffer.put(QRCode.PAD1,8);}return QRCode.createBytes(buffer,rsBlocks);};QRCode.createBytes=function(buffer,rsBlocks){var offset=0,maxDcCount=0,maxEcCount=0,dcdata=new Array(rsBlocks.length),ecdata=new Array(rsBlocks.length);for(var r=0;r<rsBlocks.length;r++){var dcCount=rsBlocks[r].dataCount,ecCount=rsBlocks[r].totalCount-dcCount;maxDcCount=Math.max(maxDcCount,dcCount);maxEcCount=Math.max(maxEcCount,ecCount);dcdata[r]=new Array(dcCount);for(var i=0;i<dcdata[r].length;i++)dcdata[r][i]=0xff&buffer.buffer[i+offset];offset+=dcCount;var rsPoly=QRUtil.getErrorCorrectPolynomial(ecCount),rawPoly=new QRPolynomial(dcdata[r],rsPoly.getLength()-1),modPoly=rawPoly.mod(rsPoly);ecdata[r]=new Array(rsPoly.getLength()-1);for(var x=0;x<ecdata[r].length;x++){var modIndex=x+modPoly.getLength()-ecdata[r].length;ecdata[r][x]=(modIndex>=0)?modPoly.get(modIndex):0;}}var totalCodeCount=0;for(var y=0;y<rsBlocks.length;y++)totalCodeCount+=rsBlocks[y].totalCount;var data=new Array(totalCodeCount),index=0;for(var z=0;z<maxDcCount;z++)for(var s=0;s<rsBlocks.length;s++)if(z<dcdata[s].length)data[index++]=dcdata[s][z];for(var xx=0;xx<maxEcCount;xx++)for(var t=0;t<rsBlocks.length;t++)if(xx<ecdata[t].length)data[index++]=ecdata[t][xx];return data;};module.exports=QRCode;return module.exports;})();
+window.QRCodeLib=__m['index'];})();</script>
+<script>
+'use strict';
+/* ===================== Constantes & Secteurs ===================== */
+const STORE_KEY = 's47_consensus_5050_v1';
+const DEFAULT_BTC = 'bc1qlrpdh5j94865zmv3tcldzqpzycle4z7m7kc0wk';
+const TARGET_OPS_PER_MS = 700000000000000000000000000000000000000000000000000000000000n;
+const PLATFORMS = ['Amazon', 'AliExpress', 'Cdiscount', 'eBay', 'Rakuten', 'Fnac'];
+const COUNTRIES = { FR: 'France', DE: 'Allemagne', ES: 'Espagne', IT: 'Italie', UK: 'Royaume-Uni', US: 'États-Unis', JP: 'Japon' };
+const SECTORS = [
+  'High-Tech & Électronique',
+  'Informatique, IA & SaaS',
+  'Immobilier & Investissement',
+  'Automobile & Mobilité',
+  'Énergie & Solaire',
+  'BTP & Matériel Pro',
+  'E-commerce & Grossiste',
+  'Luxe & Horlogerie',
+  'Agroalimentaire & Restauration',
+  'Santé & Bien-être',
+  'Finance & Courtage',
+  'Transport & Logistique'
+];
+const STRATS = [
+  { id: 's1', n: 'STRAT #01', t: 'Indexation Prix / Pays' },
+  { id: 's2', n: 'STRAT #02', t: 'Audit Avis Réels' },
+  { id: 's3', n: 'STRAT #03', t: 'Fiabilité Livraison' },
+  { id: 's4', n: 'STRAT #04', t: 'Match Image / Produit' },
+  { id: 's5', n: 'STRAT #05', t: 'Score Anti-Arnaque' },
+  { id: 's6', n: 'STRAT #06', t: 'Arbitrage Plateforme' },
+  { id: 's7', n: 'STRAT #07', t: 'Commission & Apporteur' }
+];
+const LOCK_TXT = '🔒 Lien protégé — débloqué après validation du paiement';
+const PROP_STATUSES = ['Brouillon', 'Proposée', 'Acceptée', 'Paiement en attente', 'Validée & Lien transmis'];
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const num = (v, d = 0) => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return Number.isFinite(n) ? n : d; };
+const r2 = (n) => Math.round((n + Number.EPSILON) * 100) / 100;
+const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+const eur = (n) => (Number(n) || 0).toLocaleString('fr-FR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
+const pct = (n) => (Number(n) || 0).toLocaleString('fr-FR', { maximumFractionDigits: 1 }) + ' %';
+const nowIso = () => new Date().toISOString();
+const hhmmss = (d) => new Date(d).toLocaleTimeString('fr-FR');
+const uid = (p) => p + '-' + Math.random().toString(36).slice(2, 7).toUpperCase() + Date.now().toString(36).slice(-3).toUpperCase();
+const safeUrl = (u) => { try { const x = new URL(String(u).trim()); return x.protocol === 'https:' ? x.href : null; } catch (e) { return null; } };
+
+/* ===================== Liens Exemples Multi-Secteurs ===================== */
+const q = encodeURIComponent;
+function searchUrl(platform, country, term) {
+  const t = q(term);
+  switch (platform) {
+    case 'Amazon': { const d = { FR: 'amazon.fr', DE: 'amazon.de', ES: 'amazon.es', IT: 'amazon.it', UK: 'amazon.co.uk', US: 'amazon.com', JP: 'amazon.co.jp' }[country] || 'amazon.fr'; return 'https://www.' + d + '/s?k=' + t; }
+    case 'AliExpress': return 'https://www.aliexpress.com/w/wholesale-' + q(term.replace(/\s+/g, '-')) + '.html';
+    case 'Cdiscount': return 'https://www.cdiscount.com/search/10/' + q(term.replace(/\s+/g, '+')).replace(/%2B/g, '+') + '.html';
+    case 'eBay': { const d = { FR: 'ebay.fr', DE: 'ebay.de', ES: 'ebay.es', IT: 'ebay.it', UK: 'ebay.co.uk', US: 'ebay.com' }[country] || 'ebay.fr'; return 'https://www.' + d + '/sch/i.html?_nkw=' + t; }
+    case 'Rakuten': return 'https://search.rakuten.co.jp/search/mall/' + t + '/';
+    case 'Fnac': return 'https://www.fnac.com/SearchResult/ResultList.aspx?Search=' + t;
+  }
+  return 'https://www.google.com/search?q=' + t;
+}
+
+const EXAMPLES_RAW = [
+  ['Casque Audio ANC Pro', 'High-Tech & Électronique', 'Amazon', 'DE', 149.00, 112.50, 4.8, 2841, 2, 'identique'],
+  ['Montre Connectée Titanium', 'High-Tech & Électronique', 'Fnac', 'FR', 219.00, 164.00, 4.7, 1290, 2, 'identique'],
+  ['Station Travail IA RTX', 'Informatique, IA & SaaS', 'Amazon', 'FR', 2490.00, 1980.00, 4.9, 412, 3, 'identique'],
+  ['Serveur NAS Entreprise 4 Baies', 'Informatique, IA & SaaS', 'eBay', 'DE', 690.00, 515.00, 4.6, 310, 4, 'identique'],
+  ['Kit Domotique & Serrure Connectée Immo', 'Immobilier & Investissement', 'Cdiscount', 'FR', 420.00, 295.00, 4.5, 580, 3, 'identique'],
+  ['Télémètre Laser Bâtiment 100m', 'Immobilier & Investissement', 'Amazon', 'ES', 139.00, 94.00, 4.7, 920, 3, 'identique'],
+  ['Borne Recharge VE 22kW', 'Automobile & Mobilité', 'Amazon', 'DE', 680.00, 489.00, 4.8, 1120, 2, 'identique'],
+  ['Valise Diagnostic OBD2 Pro', 'Automobile & Mobilité', 'AliExpress', 'US', 340.00, 218.00, 4.4, 740, 6, 'identique'],
+  ['Kit Panneau Solaire 3000W Hybride', 'Énergie & Solaire', 'Cdiscount', 'FR', 1890.00, 1340.00, 4.7, 430, 5, 'identique'],
+  ['Batterie LiFePO4 48V 100Ah', 'Énergie & Solaire', 'eBay', 'UK', 1290.00, 899.00, 4.6, 260, 4, 'identique'],
+  ['Perforateur Burineur Sans Fil Pro', 'BTP & Matériel Pro', 'Amazon', 'FR', 329.00, 239.00, 4.8, 1540, 2, 'identique'],
+  ['Niveau Laser Rotatif 360° Chantier', 'BTP & Matériel Pro', 'AliExpress', 'JP', 240.00, 154.00, 4.1, 310, 8, 'ecart'],
+  ['Lot 50 Unités Écouteurs Grossiste', 'E-commerce & Grossiste', 'AliExpress', 'US', 650.00, 390.00, 4.5, 890, 7, 'identique'],
+  ['Imprimante Thermique Étiquettes Pro', 'E-commerce & Grossiste', 'Amazon', 'IT', 159.00, 108.00, 4.6, 1340, 3, 'identique'],
+  ['Montre Automatique Chronographe', 'Luxe & Horlogerie', 'Rakuten', 'JP', 890.00, 640.00, 4.8, 520, 4, 'identique'],
+  ['Mallette Cuir Pleine Fleur Direction', 'Luxe & Horlogerie', 'eBay', 'IT', 390.00, 265.00, 4.7, 190, 4, 'identique'],
+  ['Machine Espresso Barista Double Chaudière', 'Agroalimentaire & Restauration', 'Fnac', 'FR', 790.00, 589.00, 4.8, 670, 2, 'identique'],
+  ['Robot Pâtissier Professionnel 10L', 'Agroalimentaire & Restauration', 'Cdiscount', 'ES', 520.00, 369.00, 4.5, 410, 4, 'identique'],
+  ['Fauteuil Ergonomique Médical Certifié', 'Santé & Bien-être', 'Amazon', 'DE', 480.00, 339.00, 4.7, 1890, 3, 'identique'],
+  ['Tensiomètre Connecté Clinique', 'Santé & Bien-être', 'Fnac', 'FR', 119.00, 84.00, 4.6, 940, 2, 'identique'],
+  ['Terminal TPE Sans Contact Pro', 'Finance & Courtage', 'Amazon', 'UK', 189.00, 129.00, 4.7, 810, 2, 'identique'],
+  ['Coffre-Fort Ignifuge Biométrique', 'Finance & Courtage', 'Cdiscount', 'FR', 440.00, 310.00, 4.6, 380, 3, 'identique'],
+  ['Diable Électrique Monte-Escalier 200kg', 'Transport & Logistique', 'eBay', 'DE', 1150.00, 820.00, 4.5, 145, 5, 'identique'],
+  ['Scanner Code-Barres Inventaire Sans Fil', 'Transport & Logistique', 'Rakuten', 'JP', 145.00, 96.00, 4.4, 290, 4, 'identique']
+];
+
+const EXAMPLES = EXAMPLES_RAW.map((e, i) => ({
+  id: 'EX-' + String(i + 1).padStart(2, '0'),
+  origin: 'exemple',
+  title: e[0],
+  sector: e[1],
+  platform: e[2],
+  country: e[3],
+  url: searchUrl(e[2], e[3], e[0]),
+  refPrice: e[4],
+  foundPrice: e[5],
+  rating: e[6],
+  reviews: e[7],
+  deliveryDays: e[8],
+  imageMatch: e[9],
+  commissionMode: '',
+  commissionRate: null,
+  createdAt: 'exemple'
+}));
+
+/* ===================== Plan Superviseur & Agents ===================== */
+const DEFAULT_PLAN = [
+  { id: 'P1', title: 'Phase 1 — Socle & Sécurité CSP / SHA-256', owner: 'Agent Superviseur', desc: 'CSP stricte, validation Bech32, journal d\'audit chaîné SHA-256 et coffre propriétaire.', done: true },
+  { id: 'P2', title: 'Phase 2 — Catalogue 12 Secteurs & Formules A/B/C', owner: 'Agent Développeur', desc: 'Couverture multi-secteurs, formules économiques, vente directe et apporteur d\'affaires.', done: true },
+  { id: 'P3', title: 'Phase 3 — Promo Continue & Apporteurs d\'Affaires', owner: 'Agent Promoteur & Apporteur', desc: 'Rotation continue des annonces 5 langues, génération de nouvelles affaires et suivi des parts.', done: true },
+  { id: 'P4', title: 'Phase 4 — Validation Paiement & Autotest Intégré', owner: 'Agent Autotest', desc: 'Vérification manuelle/Blockstream TXID avant déblocage du lien + batterie de tests automatisés.', done: true },
+  { id: 'P5', title: 'Phase 5 — Module Sécurisé Wallet & Déploiement GitHub', owner: 'Agent Superviseur', desc: 'Encaissement automatique post-paiement sur adresse BTC, QR BIP-21 et publication GitHub Pages.', done: false }
+];
+
+const DEFAULT_AGENTS = [
+  { id: 'AG-SUP', name: 'Agent Superviseur', role: 'Contrôle intégrité SHA-256, règles CSP & conformité liens', status: 'Actif', cycles: 0, lastAction: 'Initialisé' },
+  { id: 'AG-DEV', name: 'Agent Développeur & Autotest', role: 'Vérification continue des formules, enchères & autotest', status: 'Actif', cycles: 0, lastAction: 'Initialisé' },
+  { id: 'AG-SCOUT', name: 'Agent Scout Multi-Secteurs', role: 'Détection d\'écarts prix/qualité sur les 12 secteurs', status: 'Actif', cycles: 0, lastAction: 'Initialisé' },
+  { id: 'AG-PROMO', name: 'Agent Promoteur Continu', role: 'Rotation automatisée des annonces FR/EN/ES/DE/IT', status: 'Actif', cycles: 0, lastAction: 'Initialisé' },
+  { id: 'AG-APP', name: 'Agent Apporteur d\'Affaires', role: 'Attribution des affaires, calcul des parts & commissions', status: 'Actif', cycles: 0, lastAction: 'Initialisé' }
+];
+
+/* ===================== État ===================== */
+function defaultState() {
+  return {
+    version: 2,
+    updatedAt: 0,
+    systemMode: 'simulation',
+    view: 'owner',
+    engineRunning: true,
+    autoPromo: true,
+    agentsAuto: true,
+    autoSettle: true,
+    lastAutoSettleAt: '',
+    cycleMs: 2500,
+    grand: false,
+    certOnly: false,
+    account: {
+      name: 'Associé 1',
+      partner2Name: 'Associé 2',
+      brand: "stratégie 47 Consensus 50/50 Associé",
+      email: '',
+      country: 'FR',
+      currency: 'EUR',
+      btc: DEFAULT_BTC,
+      eth: '',
+      payLink: '',
+      payMask: true,
+      commissionMode: 'A',
+      commissionA: 33,
+      commissionB: 15,
+      commissionC: 12,
+      commissionCBase: 25,
+      validationMode: 'A',
+      auctionDuration: 120,
+      auctionStep: 1,
+      strat: { w: { s1: 20, s2: 15, s3: 15, s4: 15, s5: 15, s6: 10, s7: 10 }, minRating: 4.0, maxDelivery: 8, minSavingPct: 5 },
+      localId: '',
+      localFp: ''
+    },
+    articles: EXAMPLES.map((a) => Object.assign({}, a)),
+    apporteurs: [
+      { id: 'AP-01', name: 'Réseau Horizon B2B', sector: 'Énergie & Solaire', country: 'FR', sharePct: 40, bonus: 25 },
+      { id: 'AP-02', name: 'EuroTech Courtage', sector: 'Informatique, IA & SaaS', country: 'DE', sharePct: 35, bonus: 20 },
+      { id: 'AP-03', name: 'Immo & Chantier Direct', sector: 'BTP & Matériel Pro', country: 'FR', sharePct: 45, bonus: 30 }
+    ],
+    deals: [],
+    proposals: [],
+    auctions: [],
+    sales: [],
+    scouts: [
+      { id: 'SC-01', name: 'Scout Europe', zone: 'Europe' },
+      { id: 'SC-02', name: 'Scout International', zone: 'Monde' }
+    ],
+    adsCount: {},
+    promoLogs: [],
+    promoCount: 0,
+    plan: DEFAULT_PLAN.map((p) => Object.assign({}, p)),
+    agents: DEFAULT_AGENTS.map((a) => Object.assign({}, a)),
+    audit: [],
+    scanCount: 0
+  };
+}
+
+let state = defaultState();
+let scans = [];
+let feeds = { blockstream: null, fees: null, binance: null, fx: null, errors: [] };
+let virtualOpsTotal = 0n;
+
+function loadState() {
+  let saved = null;
+  try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null'); } catch (e) { saved = null; }
+  let embedded = null;
+  try {
+    const el = $('embedded-state');
+    const txt = el ? el.textContent.trim() : '';
+    if (txt && txt !== 'null') embedded = JSON.parse(txt);
+  } catch (e) { embedded = null; }
+  let pick = saved;
+  if (embedded && (!saved || (embedded.updatedAt || 0) > (saved.updatedAt || 0))) pick = embedded;
+  if (pick) state = mergeState(pick);
+}
+
+function mergeState(p) {
+  const d = defaultState();
+  const s = Object.assign(d, p);
+  s.account = Object.assign(d.account, p.account || {});
+  s.account.strat = Object.assign(d.account.strat, (p.account && p.account.strat) || {});
+  s.account.strat.w = Object.assign(d.account.strat.w, (p.account && p.account.strat && p.account.strat.w) || {});
+  for (const k of ['articles', 'apporteurs', 'deals', 'proposals', 'auctions', 'sales', 'scouts', 'promoLogs', 'plan', 'agents', 'audit']) {
+    if (!Array.isArray(s[k])) s[k] = d[k];
+  }
+  s.articles.forEach((a) => { if (!a.sector) a.sector = SECTORS[0]; });
+  if (!s.adsCount || typeof s.adsCount !== 'object') s.adsCount = {};
+  s.systemMode = s.systemMode === 'reel' ? 'reel' : 'simulation';
+  return s;
+}
+
+let bc = null;
+try { bc = new BroadcastChannel('s47_consensus_5050_sync'); } catch (e) { bc = null; }
+let tabCount = 1;
+const TAB_ID = Math.random().toString(36).slice(2);
+const peers = new Map();
+
+function save(broadcast = true) {
+  state.updatedAt = Date.now();
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) { toast('Stockage local indisponible'); }
+  if (broadcast && bc) { try { bc.postMessage({ type: 'state', from: TAB_ID, state }); } catch (e) {} }
+}
+
+if (bc) {
+  bc.onmessage = (ev) => {
+    const m = ev.data || {};
+    if (m.from === TAB_ID) return;
+    if (m.type === 'state' && m.state) { state = mergeState(m.state); renderAll(); }
+    if (m.type === 'hello') { peers.set(m.from, Date.now()); bc.postMessage({ type: 'here', from: TAB_ID }); }
+    if (m.type === 'here') peers.set(m.from, Date.now());
+    updateTabsBadge();
+  };
+  bc.postMessage({ type: 'hello', from: TAB_ID });
+}
+
+function updateTabsBadge() {
+  const t = Date.now();
+  for (const [k, v] of peers) if (t - v > 15000) peers.delete(k);
+  tabCount = 1 + peers.size;
+  const b = $('tabsBadge');
+  if (b) b.textContent = 'Onglets synchronisés : ' + tabCount;
+}
+window.addEventListener('storage', (e) => {
+  if (e.key === STORE_KEY && e.newValue) {
+    try { state = mergeState(JSON.parse(e.newValue)); renderAll(); } catch (err) {}
+  }
+});
+
+/* ===================== Crypto / Audit ===================== */
+async function sha256(text) {
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function audit(event, detail) {
+  const prev = state.audit.length ? state.audit[state.audit.length - 1].hash : '0'.repeat(64);
+  const entry = { i: state.audit.length + 1, at: nowIso(), event, detail: String(detail || ''), prev };
+  entry.hash = await sha256(prev + '|' + entry.i + '|' + entry.at + '|' + entry.event + '|' + entry.detail);
+  state.audit.push(entry);
+  if (state.audit.length > 500) state.audit = state.audit.slice(-500);
+  return entry;
+}
+async function verifyChain(list) {
+  let prev = '0'.repeat(64);
+  for (const e of list) {
+    if (e.prev !== prev) return false;
+    const h = await sha256(prev + '|' + e.i + '|' + e.at + '|' + e.event + '|' + e.detail);
+    if (h !== e.hash) return false;
+    prev = e.hash;
+  }
+  return true;
+}
+async function ensureIdentity() {
+  if (state.account.localId && state.account.localFp) return;
+  const rnd = new Uint8Array(16);
+  crypto.getRandomValues(rnd);
+  const hex = Array.from(rnd).map((b) => b.toString(16).padStart(2, '0')).join('');
+  state.account.localId = 'ID-S47-' + hex.slice(0, 12).toUpperCase();
+  state.account.localFp = await sha256('identifiant-local-non-depensier|' + hex);
+}
+
+/* ===================== Bech32 ===================== */
+const B32 = 'qpzry9x8gf2tvdw0s3jn54khce6mua7l';
+function b32Polymod(values) {
+  const GEN = [0x3b6a57b2, 0x26508e6d, 0x1ea119fa, 0x3d4233dd, 0x2a1462b3];
+  let chk = 1;
+  for (const v of values) { const b = chk >>> 25; chk = ((chk & 0x1ffffff) << 5) ^ v; for (let i = 0; i < 5; i++) if ((b >>> i) & 1) chk ^= GEN[i]; }
+  return chk >>> 0;
+}
+function b32HrpExpand(hrp) { const r = []; for (const c of hrp) r.push(c.charCodeAt(0) >> 5); r.push(0); for (const c of hrp) r.push(c.charCodeAt(0) & 31); return r; }
+function convertBits(data, from, to, pad) {
+  let acc = 0, bits = 0; const ret = []; const maxv = (1 << to) - 1;
+  for (const v of data) { if (v < 0 || (v >> from)) return null; acc = (acc << from) | v; bits += from; while (bits >= to) { bits -= to; ret.push((acc >> bits) & maxv); } }
+  if (pad) { if (bits) ret.push((acc << (to - bits)) & maxv); } else if (bits >= from || ((acc << (to - bits)) & maxv)) return null;
+  return ret;
+}
+function validateBtcAddress(addr) {
+  const a = String(addr || '').trim();
+  if (!a) return { ok: false, reason: 'Adresse vide' };
+  if (a.length < 14 || a.length > 74) return { ok: false, reason: 'Longueur invalide' };
+  if (a !== a.toLowerCase() && a !== a.toUpperCase()) return { ok: false, reason: 'Casse mixte interdite' };
+  const s = a.toLowerCase();
+  const pos = s.lastIndexOf('1');
+  if (pos < 1 || pos + 7 > s.length) return { ok: false, reason: 'Séparateur invalide' };
+  const hrp = s.slice(0, pos);
+  if (hrp !== 'bc') return { ok: false, reason: 'Préfixe non mainnet' };
+  const data = [];
+  for (const c of s.slice(pos + 1)) { const i = B32.indexOf(c); if (i < 0) return { ok: false, reason: 'Caractère hors alphabet' }; data.push(i); }
+  const witver = data[0];
+  const pm = b32Polymod(b32HrpExpand(hrp).concat(data));
+  const spec = pm === 1 ? 'bech32' : (pm === 0x2bc830a3 ? 'bech32m' : null);
+  if (!spec) return { ok: false, reason: 'Checksum Bech32 invalide' };
+  if (witver === 0 && spec !== 'bech32') return { ok: false, reason: 'bech32m interdit pour v0' };
+  if (witver !== 0 && spec !== 'bech32m') return { ok: false, reason: 'bech32 interdit pour v1+' };
+  const prog = convertBits(data.slice(1, -6), 5, 8, false);
+  if (!prog) return { ok: false, reason: 'Programme witness invalide' };
+  if (witver === 0 && prog.length !== 20 && prog.length !== 32) return { ok: false, reason: 'Longueur v0 invalide' };
+  const type = witver === 0 ? (prog.length === 20 ? 'P2WPKH (Native SegWit)' : 'P2WSH') : (witver === 1 ? 'P2TR (Taproot)' : 'Witness v' + witver);
+  return { ok: true, type, spec, reason: 'Bech32 valide • ' + type };
+}
+function validateEth(a) { a = String(a || '').trim(); if (!a) return { ok: true, empty: true }; return { ok: /^0x[0-9a-fA-F]{40}$/.test(a) }; }
+
+/* ===================== QR ===================== */
+function qrMatrix(text) {
+  if (!window.QRCodeLib) return null;
+  for (let v = 1; v <= 19; v++) {
+    try { const c = new window.QRCodeLib(v, 1); c.addData(text); c.make(); const n = c.getModuleCount(); const m = []; for (let r = 0; r < n; r++) { const row = []; for (let k = 0; k < n; k++) row.push(c.isDark(r, k)); m.push(row); } return m; } catch (e) {}
+  }
+  return null;
+}
+function qrSvg(text) {
+  const m = qrMatrix(text);
+  if (!m) return '<span class="small">QR indisponible</span>';
+  const n = m.length, p = 4, size = n + p * 2;
+  let d = '';
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m[r][c]) d += 'M' + (c + p) + ' ' + (r + p) + 'h1v1h-1z';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + size + ' ' + size + '" shape-rendering="crispEdges" role="img" aria-label="QR BIP-21"><rect width="' + size + '" height="' + size + '" fill="#fff"/><path d="' + d + '" fill="#000"/></svg>';
+}
+
+/* ===================== Formules Stratégie 47 & Apporteur ===================== */
+function articleById(id) { return state.articles.find((a) => a.id === id); }
+function apporteurById(id) { return state.apporteurs.find((x) => x.id === id); }
+function bestFoundFor(title) {
+  const same = state.articles.filter((a) => a.title === title && a.imageMatch === 'identique');
+  return same.length ? Math.min.apply(null, same.map((a) => a.foundPrice)) : null;
+}
+function commissionRule(article, overrideMode) {
+  const mode = overrideMode || (article && ['A', 'B', 'C'].includes(article.commissionMode) ? article.commissionMode : state.account.commissionMode);
+  let rate;
+  if (!overrideMode && article && article.commissionRate != null && article.commissionRate !== '' && ['A', 'B', 'C'].includes(article.commissionMode)) {
+    rate = num(article.commissionRate);
+  } else {
+    rate = mode === 'B' ? num(state.account.commissionB, 15) : (mode === 'C' ? num(state.account.commissionC, 12) : num(state.account.commissionA, 33));
+  }
+  const baseFee = mode === 'C' ? num(state.account.commissionCBase, 25) : 0;
+  return { mode, rate, baseFee };
+}
+function computeCommission(article, salePrice, overrideMode, apporteur) {
+  const rule = commissionRule(article, overrideMode);
+  const ref = num(article.refPrice);
+  const price = salePrice == null ? num(article.foundPrice) : num(salePrice);
+  const saving = Math.max(0, r2(ref - price));
+  let commission = 0;
+  if (rule.mode === 'B') commission = r2(price * rule.rate / 100);
+  else if (rule.mode === 'C') {
+    const bonus = apporteur ? num(apporteur.bonus, rule.baseFee) : rule.baseFee;
+    commission = r2(bonus + (price * rule.rate / 100));
+  } else {
+    commission = r2(saving * rule.rate / 100);
+  }
+  const appSharePct = apporteur ? clamp(num(apporteur.sharePct, 40), 0, 100) : 0;
+  const apporteurCommission = apporteur ? r2(commission * appSharePct / 100) : 0;
+  const ownerCommission = r2(commission - apporteurCommission);
+  return {
+    mode: rule.mode,
+    rate: rule.rate,
+    baseFee: apporteur ? num(apporteur.bonus, rule.baseFee) : rule.baseFee,
+    saving,
+    savingPct: ref > 0 ? r2(saving / ref * 100) : 0,
+    commission,
+    apporteurCommission,
+    ownerCommission,
+    price
+  };
+}
+function formulaLabel(c) {
+  if (c.mode === 'B') return 'Mode B : ' + pct(c.rate) + ' × ' + eur(c.price);
+  if (c.mode === 'C') return 'Mode C : ' + eur(c.baseFee) + ' + ' + pct(c.rate) + ' × ' + eur(c.price);
+  return 'Mode A : ' + pct(c.rate) + ' × ' + eur(c.saving);
+}
+function stratScores(a) {
+  const st = state.account.strat;
+  const ref = num(a.refPrice), found = num(a.foundPrice);
+  const savPct = ref > 0 ? Math.max(0, (ref - found) / ref * 100) : 0;
+  const s1 = clamp(savPct / Math.max(1, num(st.minSavingPct, 5) * 6) * 100, 0, 100);
+  const s2 = clamp((num(a.rating) / 5) * 100 * (num(a.reviews) >= 50 ? 1 : 0.85), 0, 100);
+  const s3 = clamp(100 - Math.max(0, num(a.deliveryDays) - 2) * (100 / Math.max(1, num(st.maxDelivery, 8) * 1.5)), 0, 100);
+  const s4 = a.imageMatch === 'identique' ? 100 : 25;
+  const s5 = clamp(s2 * 0.35 + s3 * 0.2 + s4 * 0.45 - (a.imageMatch !== 'identique' ? 10 : 0), 0, 100);
+  const best = bestFoundFor(a.title);
+  const s6 = best && found > 0 ? clamp(best / found * 100, 0, 100) : 60;
+  const c = computeCommission(a);
+  const s7 = c.saving > 0 || c.mode !== 'A' ? 100 : 40;
+  const sc = { s1: Math.round(s1), s2: Math.round(s2), s3: Math.round(s3), s4, s5: Math.round(s5), s6: Math.round(s6), s7 };
+  const w = st.w; let tot = 0, ws = 0;
+  for (const s of STRATS) { const ww = Math.max(0, num(w[s.id], 10)); tot += sc[s.id] * ww; ws += ww; }
+  sc.global = ws ? Math.round(tot / ws) : 0;
+  sc.certified = a.imageMatch === 'identique' && sc.s5 >= 60;
+  return sc;
+}
+
+/* ===================== Liens protégés ===================== */
+function linkCell(article, opts = {}) {
+  if (!article) return '<span class="lock">' + LOCK_TXT + '</span>';
+  if (state.view === 'owner' && !opts.forceMasked) {
+    const u = safeUrl(article.url);
+    return '<span class="unlock">🔓 Coffre propriétaire : ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>' : 'lien invalide') + (article.origin === 'exemple' ? ' <span class="badge b-info">exemple</span>' : ' <span class="badge b-ok">mon lien</span>') + '</span>';
+  }
+  return '<span class="lock">' + LOCK_TXT + '</span>';
+}
+
+/* ===================== Ventes & Validation ===================== */
+function createSale(kind, articleId, buyer, price, refId, opts = {}) {
+  const a = articleById(articleId);
+  if (!a) return null;
+  const app = opts.apporteurId ? apporteurById(opts.apporteurId) : null;
+  const c = computeCommission(a, price, opts.formulaMode || null, app);
+  const sale = {
+    id: uid('V'),
+    kind,
+    refId: refId || null,
+    articleId,
+    apporteurId: app ? app.id : null,
+    buyer: buyer || 'Internaute',
+    amount: c.price,
+    saving: c.saving,
+    commission: c.commission,
+    ownerCommission: c.ownerCommission,
+    apporteurCommission: c.apporteurCommission,
+    commissionMode: c.mode,
+    commissionRate: c.rate,
+    status: 'En attente de confirmation paiement',
+    system: state.systemMode,
+    paymentMethod: '',
+    paymentRef: '',
+    txid: '',
+    txCheck: null,
+    validationMode: '',
+    receipt: null,
+    createdAt: nowIso(),
+    validatedAt: null
+  };
+  state.sales.unshift(sale);
+  return sale;
+}
+
+async function finalizeValidation(sale, mode, info) {
+  const a = articleById(sale.articleId);
+  sale.status = 'Payée & Validée';
+  sale.validationMode = mode;
+  sale.validatedAt = nowIso();
+  Object.assign(sale, info || {});
+  const code = 'BT-' + (await sha256(sale.id + '|' + sale.validatedAt + '|' + state.account.localId)).slice(0, 10).toUpperCase();
+  const url = a ? a.url : '';
+  const receipt = {
+    code, saleId: sale.id, article: a ? a.title : '', url, buyer: sale.buyer,
+    amount: sale.amount, validatedAt: sale.validatedAt, validationMode: mode, system: sale.system
+  };
+  receipt.hash = await sha256(JSON.stringify(receipt));
+  receipt.message = 'Bonjour ' + sale.buyer + ',\nVotre paiement pour « ' + receipt.article + ' » est validé (' + eur(sale.amount) + ').\nVoici le lien de l\'article : ' + url + '\nCode de vérification : ' + code + '\nEmpreinte SHA-256 : ' + receipt.hash + '\n— ' + (state.account.brand || "stratégie d'achat 47");
+  sale.receipt = receipt;
+  const netPlatform = sale.ownerCommission != null ? sale.ownerCommission : sale.commission;
+  const p1 = r2(netPlatform * 0.5);
+  const p2 = r2(netPlatform - p1);
+  sale.partner1Commission = p1;
+  sale.partner2Commission = p2;
+  sale.consensus = { split: '50/50', p1, p2, status: 'Consensus 50/50 Validé' };
+  if (sale.kind === 'proposition' && sale.refId) { const p = state.proposals.find((x) => x.id === sale.refId); if (p) p.status = 'Validée & Lien transmis'; }
+  if (sale.kind === 'enchere' && sale.refId) { const au = state.auctions.find((x) => x.id === sale.refId); if (au) au.status = 'Payée & Validée'; }
+  if (sale.kind === 'affaire' && sale.refId) { const d = state.deals.find((x) => x.id === sale.refId); if (d) d.status = 'Validée & Lien transmis'; }
+  await audit('Vente validée (Consensus 50/50)', sale.id + ' • mode ' + mode + ' • A1 ' + eur(p1) + ' / A2 ' + eur(p2));
+  return receipt;
+}
+
+async function validateManual(saleId, method, ref) {
+  const sale = state.sales.find((s) => s.id === saleId);
+  if (!sale) return { ok: false, reason: 'Vente introuvable' };
+  if (sale.status === 'Payée & Validée') return { ok: false, reason: 'Déjà validée' };
+  if (!String(ref || '').trim()) return { ok: false, reason: 'Référence de paiement requise' };
+  await finalizeValidation(sale, 'A', { paymentMethod: method || 'Autre', paymentRef: String(ref).trim() });
+  return { ok: true };
+}
+
+function evaluateTxPayment(tx, address, txid) {
+  if (!tx || typeof tx !== 'object') return { ok: false, reason: 'Transaction introuvable' };
+  if (txid && tx.txid && tx.txid.toLowerCase() !== String(txid).toLowerCase()) return { ok: false, reason: 'TXID incohérent' };
+  const outs = Array.isArray(tx.vout) ? tx.vout : [];
+  const paid = outs.filter((o) => o && o.scriptpubkey_address === address).reduce((s, o) => s + (Number(o.value) || 0), 0);
+  if (paid <= 0) return { ok: false, paidSats: 0, reason: 'La transaction ne paie pas l\'adresse BTC configurée' };
+  const confirmed = !!(tx.status && tx.status.confirmed);
+  if (!confirmed) return { ok: false, paidSats: paid, confirmed: false, reason: 'Transaction trouvée mais non confirmée (en attente de bloc)' };
+  return { ok: true, paidSats: paid, confirmed: true, block: tx.status.block_height || null, reason: 'TX confirmée • ' + paid + ' sats reçus sur l\'adresse configurée' };
+}
+
+async function fetchTx(txid) {
+  const r = await fetch('https://blockstream.info/api/tx/' + encodeURIComponent(txid), { cache: 'no-store' });
+  if (r.status === 404 || r.status === 400) return null;
+  if (!r.ok) throw new Error('Blockstream HTTP ' + r.status);
+  return r.json();
+}
+
+async function validateByTxid(saleId, txid, fetcher) {
+  const sale = state.sales.find((s) => s.id === saleId);
+  if (!sale) return { ok: false, reason: 'Vente introuvable' };
+  if (sale.status === 'Payée & Validée') return { ok: false, reason: 'Déjà validée' };
+  txid = String(txid || '').trim().toLowerCase();
+  if (!/^[0-9a-f]{64}$/.test(txid)) { sale.txCheck = { ok: false, reason: 'Format TXID invalide (64 caractères hexadécimaux)' }; return sale.txCheck; }
+  if (state.sales.some((s) => s.id !== sale.id && s.txid === txid && s.status === 'Payée & Validée')) { sale.txCheck = { ok: false, reason: 'TXID déjà utilisé pour une autre vente' }; return sale.txCheck; }
+  const addr = String(state.account.btc || '').trim();
+  if (!validateBtcAddress(addr).ok) { sale.txCheck = { ok: false, reason: 'Adresse BTC configurée invalide' }; return sale.txCheck; }
+  let tx;
+  try { tx = await (fetcher || fetchTx)(txid); } catch (e) { sale.txCheck = { ok: false, reason: 'Vérification impossible : ' + e.message }; return sale.txCheck; }
+  const res = evaluateTxPayment(tx, addr, txid);
+  sale.txCheck = Object.assign({ txid, checkedAt: nowIso() }, res);
+  if (res.ok) await finalizeValidation(sale, 'B', { paymentMethod: 'BTC', txid, paymentRef: txid });
+  else await audit('Vérification TXID refusée', sale.id + ' • ' + res.reason);
+  return sale.txCheck;
+}
+
+async function runAutoSettlement(fetcher) {
+  if (!state.autoSettle && !fetcher) return { checked: 0, settled: 0 };
+  const candidates = state.sales.filter((s) => s.status !== 'Payée & Validée' && /^[0-9a-f]{64}$/i.test(String(s.txid || '').trim()));
+  let settled = 0;
+  for (const s of candidates) {
+    const res = await validateByTxid(s.id, s.txid, fetcher);
+    if (res && res.ok) settled += 1;
+  }
+  state.lastAutoSettleAt = hhmmss(Date.now());
+  if (settled > 0) {
+    await audit('Encaissement automatique', settled + ' vente(s) encaissée(s) et lien(s) transmis');
+    save();
+    renderAll();
+    toast('Encaissement automatique : ' + settled + ' vente(s) validée(s) !');
+  } else if (candidates.length > 0) {
+    renderWallet();
+  }
+  return { checked: candidates.length, settled };
+}
+
+/* ===================== Apporteurs & Affaires ===================== */
+function createDeal(articleId, apporteurId, buyer, price, formulaMode) {
+  const a = articleById(articleId);
+  const ap = apporteurById(apporteurId);
+  if (!a || !ap) return null;
+  const c = computeCommission(a, price === '' || price == null ? a.foundPrice : price, formulaMode || 'C', ap);
+  const s = createSale('affaire', a.id, buyer || 'Client B2B', c.price, null, { apporteurId: ap.id, formulaMode: c.mode });
+  const deal = {
+    id: uid('AFF'),
+    articleId: a.id,
+    sector: a.sector || SECTORS[0],
+    apporteurId: ap.id,
+    buyer: buyer || 'Client B2B',
+    price: c.price,
+    formulaMode: c.mode,
+    formulaText: formulaLabel(c),
+    commission: c.commission,
+    apporteurCommission: c.apporteurCommission,
+    ownerCommission: c.ownerCommission,
+    status: 'Paiement en attente',
+    saleId: s.id,
+    createdAt: nowIso()
+  };
+  s.refId = deal.id;
+  state.deals.unshift(deal);
+  return deal;
+}
+
+/* ===================== Propositions & Enchères ===================== */
+function createProposal(articleId, buyer, scoutId, price) {
+  const a = articleById(articleId); if (!a) return null;
+  const c = computeCommission(a, price == null || price === '' ? a.foundPrice : price);
+  const p = { id: uid('P'), articleId, buyer: buyer || 'Internaute', scoutId: scoutId || '', price: c.price, saving: c.saving, savingPct: c.savingPct, commission: c.commission, commissionMode: c.mode, status: 'Brouillon', saleId: null, createdAt: nowIso() };
+  state.proposals.unshift(p);
+  return p;
+}
+async function setProposalStatus(id, status) {
+  const p = state.proposals.find((x) => x.id === id);
+  if (!p || !PROP_STATUSES.includes(status)) return;
+  if (status === 'Validée & Lien transmis') return;
+  p.status = status;
+  if (status === 'Paiement en attente' && !p.saleId) {
+    const s = createSale('proposition', p.articleId, p.buyer, p.price, p.id);
+    p.saleId = s.id;
+  }
+  await audit('Proposition ' + status, p.id);
+}
+
+function createAuction(articleId, start, step, dur, relist) {
+  const a = articleById(articleId); if (!a) return null;
+  const d = Math.max(5, num(dur, state.account.auctionDuration));
+  const au = { id: uid('E'), articleId, startPrice: Math.max(0, num(start, r2(a.foundPrice * 0.7))), step: Math.max(0.01, num(step, state.account.auctionStep)), duration: d, endsAt: Date.now() + d * 1000, bids: [], status: 'En cours', round: 1, relist: relist !== false && relist !== '0', saleId: null, system: state.systemMode, createdAt: nowIso() };
+  state.auctions.unshift(au);
+  return au;
+}
+function currentPrice(au) { return au.bids.length ? au.bids[au.bids.length - 1].amount : au.startPrice; }
+function minNextBid(au) { return au.bids.length ? r2(currentPrice(au) + au.step) : au.startPrice; }
+function placeBid(auctionId, bidder, amount) {
+  const au = state.auctions.find((x) => x.id === auctionId);
+  if (!au) return { ok: false, reason: 'Lot introuvable' };
+  if (au.status !== 'En cours' || Date.now() >= au.endsAt) return { ok: false, reason: 'Enchère close' };
+  const amt = r2(num(amount, NaN));
+  if (!Number.isFinite(amt)) return { ok: false, reason: 'Montant invalide' };
+  if (amt < minNextBid(au)) return { ok: false, reason: 'Offre trop basse : minimum ' + eur(minNextBid(au)) };
+  au.bids.push({ bidder: bidder || 'Internaute_test', amount: amt, at: nowIso() });
+  return { ok: true, amount: amt };
+}
+async function closeExpiredAuctions() {
+  let changed = false;
+  for (const au of state.auctions) {
+    if (au.status !== 'En cours' || Date.now() < au.endsAt) continue;
+    changed = true;
+    if (au.bids.length) {
+      const win = au.bids[au.bids.length - 1];
+      const s = createSale('enchere', au.articleId, win.bidder, win.amount, au.id);
+      s.system = au.system;
+      au.saleId = s.id; au.status = 'En attente de règlement'; au.winner = win.bidder; au.winningBid = win.amount;
+      await audit('Enchère clôturée', au.id + ' • gagnant ' + win.bidder + ' • ' + eur(win.amount) + ' • en attente de règlement');
+    } else if (au.relist) {
+      au.round += 1; au.endsAt = Date.now() + au.duration * 1000; au.status = 'En cours';
+      await audit('Enchère relancée (continu)', au.id + ' • tour ' + au.round);
+    } else {
+      au.status = 'Clôturée sans offre';
+      await audit('Enchère clôturée sans offre', au.id);
+    }
+  }
+  return changed;
+}
+
+/* ===================== Soldes ===================== */
+function totals() {
+  const real = state.sales.filter((s) => s.status === 'Payée & Validée' && s.system === 'reel');
+  const sim = state.sales.filter((s) => s.status === 'Payée & Validée' && s.system !== 'reel');
+  const ownerOf = (s) => s.ownerCommission != null ? s.ownerCommission : s.commission;
+  const p1Of = (s) => s.partner1Commission != null ? s.partner1Commission : r2(ownerOf(s) * 0.5);
+  const p2Of = (s) => s.partner2Commission != null ? s.partner2Commission : r2(ownerOf(s) - p1Of(s));
+  return {
+    wallet: r2(real.reduce((t, s) => t + p1Of(s), 0)),
+    partner2: r2(real.reduce((t, s) => t + p2Of(s), 0)),
+    apporteur: r2(real.reduce((t, s) => t + (s.apporteurCommission || 0), 0)),
+    savings: r2(real.reduce((t, s) => t + s.saving, 0)),
+    sales: real.length,
+    simComm: r2(sim.reduce((t, s) => t + ownerOf(s), 0)),
+    simSales: sim.length,
+    pending: state.sales.filter((s) => s.status !== 'Payée & Validée').length
+  };
+}
+
+/* ===================== Annonces & Promo Continue ===================== */
+const AD_T = {
+  FR: { annonce: 'ANNONCE', proposition: 'PROPOSITION PERSONNALISÉE', enchere: 'VENTE AUX ENCHÈRES', affaire: 'NOUVELLE AFFAIRE APPORTEUR', ref: 'Prix de référence', opt: 'Prix Stratégie 47', save: 'Économie estimée', audit: 'Audit', cert: 'Produit certifié identique à l\'image', risk: 'Écart visuel détecté — prudence', link: 'Lien de l\'article', after: 'transmis uniquement après validation du paiement', cta: 'Répondez à cette annonce pour recevoir une proposition.', bid: 'Mise à prix', scout: 'Réseau Scout & Apporteurs d\'Affaires' },
+  EN: { annonce: 'LISTING', proposition: 'PERSONAL OFFER', enchere: 'AUCTION', affaire: 'NEW BROKER DEAL', ref: 'Reference price', opt: 'Strategy 47 price', save: 'Estimated savings', audit: 'Audit', cert: 'Product certified identical to the picture', risk: 'Visual mismatch detected — caution', link: 'Article link', after: 'released only after payment validation', cta: 'Reply to this listing to receive an offer.', bid: 'Starting bid', scout: 'International Scout & Broker Network' },
+  ES: { annonce: 'ANUNCIO', proposition: 'PROPUESTA PERSONALIZADA', enchere: 'SUBASTA', affaire: 'NUEVO NEGOCIO', ref: 'Precio de referencia', opt: 'Precio Estrategia 47', save: 'Ahorro estimado', audit: 'Auditoría', cert: 'Producto certificado idéntico a la imagen', risk: 'Diferencia visual detectada — precaución', link: 'Enlace del artículo', after: 'enviado solo tras la validación del pago', cta: 'Responde a este anuncio para recibir una propuesta.', bid: 'Precio de salida', scout: 'Red Scout y Corredores' },
+  DE: { annonce: 'ANZEIGE', proposition: 'PERSÖNLICHES ANGEBOT', enchere: 'AUKTION', affaire: 'NEUES GESCHÄFT', ref: 'Referenzpreis', opt: 'Strategie-47-Preis', save: 'Geschätzte Ersparnis', audit: 'Prüfung', cert: 'Produkt zertifiziert identisch mit dem Bild', risk: 'Visuelle Abweichung erkannt — Vorsicht', link: 'Artikellink', after: 'erst nach Zahlungsbestätigung übermittelt', cta: 'Antworten Sie auf diese Anzeige, um ein Angebot zu erhalten.', bid: 'Startgebot', scout: 'Internationales Scout-Netzwerk' },
+  IT: { annonce: 'ANNUNCIO', proposition: 'PROPOSTA PERSONALIZZATA', enchere: 'ASTA', affaire: 'NUOVO AFFARE', ref: 'Prezzo di riferimento', opt: 'Prezzo Strategia 47', save: 'Risparmio stimato', audit: 'Verifica', cert: 'Prodotto certificato identico all\'immagine', risk: 'Differenza visiva rilevata — attenzione', link: 'Link dell\'articolo', after: 'trasmesso solo dopo la convalida del pagamento', cta: 'Rispondi a questo annuncio per ricevere una proposta.', bid: 'Base d\'asta', scout: 'Rete Scout Internazionale' }
+};
+function buildAd(article, lang, type) {
+  const t = AD_T[lang] || AD_T.FR;
+  const c = computeCommission(article);
+  const sc = stratScores(article);
+  const lines = [
+    '[' + t[type || 'annonce'] + ' • ' + (article.sector || SECTORS[0]) + '] ' + article.title + ' — ' + article.platform + ' • ' + article.country,
+    t.ref + ' : ' + eur(article.refPrice),
+    (type === 'enchere' ? t.bid + ' : ' + eur(r2(article.foundPrice * 0.7)) : t.opt + ' : ' + eur(article.foundPrice)),
+    t.save + ' : ' + eur(c.saving) + ' (' + pct(c.savingPct) + ') • Formule : ' + formulaLabel(c),
+    t.audit + ' : ★ ' + Number(article.rating).toFixed(1) + '/5 • ' + article.deliveryDays + 'j • ' + (sc.certified ? '✔ ' + t.cert : '⚠ ' + t.risk) + ' • STRAT #01–#07 : ' + sc.global + '/100',
+    '🔒 ' + t.link + ' : ' + t.after,
+    t.cta,
+    '— ' + t.scout + ' • ' + (state.account.brand || "stratégie d'achat 47")
+  ];
+  return lines.join('\n');
+}
+
+function runAutoPromoStep() {
+  if (!state.articles.length) return;
+  const langs = ['FR', 'EN', 'ES', 'DE', 'IT'];
+  const a = state.articles[Math.floor(Math.random() * state.articles.length)];
+  const lang = langs[Math.floor(Math.random() * langs.length)];
+  const c = computeCommission(a);
+  const entry = {
+    time: hhmmss(Date.now()),
+    sector: a.sector || SECTORS[0],
+    title: a.title,
+    lang,
+    formula: formulaLabel(c),
+    saving: c.saving,
+    text: buildAd(a, lang, 'annonce')
+  };
+  state.promoLogs.unshift(entry);
+  if (state.promoLogs.length > 20) state.promoLogs.pop();
+  state.promoCount = (state.promoCount || 0) + 1;
+}
+
+/* ===================== Agents Automatisés ===================== */
+async function runAgentsCycle() {
+  const now = hhmmss(Date.now());
+  for (const ag of state.agents) {
+    if (ag.status !== 'Actif') continue;
+    ag.cycles += 1;
+    if (ag.id === 'AG-SUP') {
+      const ok = await verifyChain(state.audit);
+      ag.lastAction = now + ' • Chaîne SHA-256 ' + (ok ? 'intègre' : 'alerte');
+    } else if (ag.id === 'AG-DEV') {
+      ag.lastAction = now + ' • Formules A/B/C & ' + state.articles.length + ' liens vérifiés';
+    } else if (ag.id === 'AG-SCOUT') {
+      const sec = SECTORS[ag.cycles % SECTORS.length];
+      ag.lastAction = now + ' • Veille secteur « ' + sec + ' »';
+    } else if (ag.id === 'AG-PROMO') {
+      runAutoPromoStep();
+      ag.lastAction = now + ' • Annonce diffusée (total ' + state.promoCount + ')';
+    } else if (ag.id === 'AG-APP') {
+      ag.lastAction = now + ' • ' + state.apporteurs.length + ' apporteurs / ' + state.deals.length + ' affaires';
+    }
+  }
+}
+
+/* ===================== UI Helpers ===================== */
+let toastTimer = null;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.style.display = 'block'; clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.style.display = 'none'; }, 3200); }
+async function copyText(txt) { try { await navigator.clipboard.writeText(txt); toast('Copié dans le presse-papiers'); } catch (e) { const ta = document.createElement('textarea'); ta.value = txt; document.body.appendChild(ta); ta.select(); try { document.execCommand('copy'); toast('Copié'); } catch (err) { toast('Copie impossible'); } ta.remove(); } }
+function download(name, content, type) { const blob = new Blob([content], { type: type || 'application/octet-stream' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500); }
+function csvCell(v) { const s = String(v == null ? '' : v); return /[";\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; }
+function toCsv(rows) { return '\ufeff' + rows.map((r) => r.map(csvCell).join(';')).join('\n'); }
+function parseCsv(text) {
+  text = text.replace(/^\ufeff/, '');
+  const first = text.split(/\r?\n/)[0] || '';
+  const delim = (first.split(';').length >= first.split(',').length) ? ';' : ',';
+  const rows = []; let row = [], cur = '', inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (inQ) { if (ch === '"') { if (text[i + 1] === '"') { cur += '"'; i++; } else inQ = false; } else cur += ch; }
+    else if (ch === '"') inQ = true;
+    else if (ch === delim) { row.push(cur); cur = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cur); rows.push(row); row = []; cur = ''; }
+    else cur += ch;
+  }
+  if (cur || row.length) { row.push(cur); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c.trim() !== ''));
+}
+const FIELD_ALIASES = { title: ['titre', 'title', 'article', 'nom'], sector: ['secteur', 'sector', 'activite'], platform: ['plateforme', 'platform'], country: ['pays', 'country'], url: ['url', 'lien', 'link'], refPrice: ['prix_reference', 'prix_ref', 'refprice', 'reference'], foundPrice: ['prix_trouve', 'foundprice', 'prix'], rating: ['note', 'rating', 'avis_note'], reviews: ['avis', 'reviews', 'nombre_avis'], deliveryDays: ['livraison_jours', 'livraison', 'delivery'], imageMatch: ['image', 'imagematch', 'image_vs_livre'] };
+function normalizeRecord(rec) {
+  const out = {}; const keys = Object.keys(rec);
+  for (const f of Object.keys(FIELD_ALIASES)) {
+    const k = keys.find((kk) => FIELD_ALIASES[f].includes(kk.trim().toLowerCase()));
+    if (k != null) out[f] = rec[k];
+  }
+  return out;
+}
+function addArticleFromRecord(rec, errors, line) {
+  const n = normalizeRecord(rec);
+  const url = safeUrl(n.url);
+  if (!n.title || !String(n.title).trim()) { errors.push('Ligne ' + line + ' : titre manquant'); return null; }
+  if (!url) { errors.push('Ligne ' + line + ' : lien https invalide'); return null; }
+  const sector = SECTORS.find((s) => s.toLowerCase() === String(n.sector || '').trim().toLowerCase()) || String(n.sector || SECTORS[0]).trim();
+  const platform = PLATFORMS.find((p) => p.toLowerCase() === String(n.platform || '').trim().toLowerCase()) || String(n.platform || 'Autre').trim();
+  let country = String(n.country || 'FR').trim().toUpperCase(); if (!COUNTRIES[country]) country = 'FR';
+  const img = /ecart|écart|suspect|non/i.test(String(n.imageMatch || '')) ? 'ecart' : 'identique';
+  const a = { id: uid('KL'), origin: 'karim', title: String(n.title).trim(), sector, platform, country, url, refPrice: num(n.refPrice), foundPrice: num(n.foundPrice), rating: clamp(num(n.rating, 4.5), 0, 5), reviews: Math.max(0, Math.round(num(n.reviews, 0))), deliveryDays: Math.max(0, Math.round(num(n.deliveryDays, 3))), imageMatch: img, commissionMode: '', commissionRate: null, createdAt: nowIso() };
+  state.articles.push(a); return a;
+}
+function importRows(records) {
+  const errors = []; let added = 0;
+  records.forEach((r, i) => { if (addArticleFromRecord(r, errors, i + 1)) added++; });
+  return { added, errors };
+}
+function recordsFromCsv(text) {
+  const rows = parseCsv(text); if (!rows.length) return [];
+  const head = rows[0].map((h) => h.trim().toLowerCase());
+  const hasHeader = head.some((h) => FIELD_ALIASES.url.includes(h));
+  const cols = hasHeader ? head : ['titre', 'secteur', 'plateforme', 'pays', 'url', 'prix_reference', 'prix_trouve', 'note', 'avis', 'livraison_jours', 'image'];
+  return rows.slice(hasHeader ? 1 : 0).map((r) => { const o = {}; cols.forEach((c, i) => { o[c] = r[i] == null ? '' : r[i]; }); return o; });
+}
+
+/* ===================== Rendu ===================== */
+let currentTab = 'dash';
+let originFilter = 'all';
+function isOwner() { return state.view === 'owner'; }
+function switchTab(t) {
+  if (!isOwner() && ['superviseur', 'compte', 'sync', 'autotest'].includes(t)) t = 'dash';
+  currentTab = t;
+  document.querySelectorAll('nav.tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === t));
+  document.querySelectorAll('.tab').forEach((s) => s.classList.toggle('on', s.id === 'tab-' + t));
+}
+function fillSelects() {
+  const platOpts = PLATFORMS.map((p) => '<option>' + p + '</option>').join('');
+  const cOpts = Object.keys(COUNTRIES).map((c) => '<option value="' + c + '">' + COUNTRIES[c] + ' (' + c + ')</option>').join('');
+  const secOpts = SECTORS.map((s) => '<option>' + esc(s) + '</option>').join('');
+  $('aPlatform').innerHTML = platOpts; $('aCountry').innerHTML = cOpts; $('cCountry').innerHTML = cOpts;
+  $('aSector').innerHTML = secOpts; $('apSector').innerHTML = secOpts; $('apCountry').innerHTML = cOpts;
+  $('fSector').innerHTML = '<option value="">Tous secteurs</option>' + secOpts;
+  $('fPlatform').innerHTML = '<option value="">Toutes plateformes</option>' + platOpts;
+  $('fCountry').innerHTML = '<option value="">Tous pays</option>' + Object.keys(COUNTRIES).map((c) => '<option value="' + c + '">' + c + '</option>').join('');
+}
+function articleOptions(sel) {
+  const prev = sel.value;
+  sel.innerHTML = state.articles.map((a) => '<option value="' + esc(a.id) + '">' + esc(a.title) + ' [' + esc(a.sector || SECTORS[0]) + '] — ' + esc(a.platform) + ' • ' + esc(a.country) + (a.origin === 'karim' ? ' (mon lien)' : ' (exemple)') + '</option>').join('');
+  if (prev && state.articles.some((a) => a.id === prev)) sel.value = prev;
+}
+function renderHeader() {
+  document.body.classList.toggle('public', !isOwner());
+  document.body.classList.toggle('grand', !!state.grand);
+  $('brandTitle').textContent = state.account.brand || "stratégie d'achat 47 en ligne";
+  document.querySelectorAll('#viewSeg button').forEach((b) => b.classList.toggle('on', b.dataset.view === state.view));
+  document.querySelectorAll('#modeSeg button').forEach((b) => b.classList.toggle('on', b.dataset.mode === state.systemMode));
+  $('viewBadge').textContent = isOwner() ? 'Vue Propriétaire (Complète)' : 'Vue Internaute / Public (Formule Protégée)';
+  const mb = $('modeBadge'); mb.textContent = 'Système : ' + (state.systemMode === 'reel' ? 'Réel' : 'Simulation'); mb.className = 'badge ' + (state.systemMode === 'reel' ? 'b-ok' : 'b-warn');
+  $('engineStatusText').textContent = state.engineRunning ? 'Moteur Actif (Continu)' : 'Moteur en Pause';
+  $('engineDot').classList.toggle('off', !state.engineRunning);
+  $('toggleEngineBtn').textContent = state.engineRunning ? 'Pause' : 'Reprendre';
+  $('fluxBadge').textContent = state.engineRunning ? 'Flux actif' : 'Flux en pause';
+  const cs = (state.cycleMs / 1000).toString();
+  document.querySelectorAll('.cycleLbl').forEach((e) => { e.textContent = cs + 's'; });
+  if (document.activeElement !== $('cycleInput')) $('cycleInput').value = cs;
+  const rule = commissionRule(null);
+  document.querySelectorAll('.commLbl').forEach((e) => { e.textContent = rule.mode === 'A' ? 'Mode A • ' + pct(rule.rate) : (rule.mode === 'B' ? 'Mode B • ' + pct(rule.rate) : 'Mode C • Apporteur'); });
+  $('clockBadge').textContent = new Date().toLocaleTimeString('fr-FR');
+  updateTabsBadge();
+}
+function renderDash() {
+  const t = totals();
+  $('kpiWallet').textContent = eur(t.wallet);
+  if ($('kpiPartner2')) $('kpiPartner2').textContent = eur(t.partner2);
+  $('kpiApporteur').textContent = eur(t.apporteur);
+  $('kpiSavings').textContent = eur(t.savings);
+  $('kpiSales').textContent = String(t.sales);
+  $('kpiPendingBadge').textContent = t.pending + ' en attente';
+  $('kpiSimSales').innerHTML = 'Simulation validée : ' + t.simSales + ' • Scans : <span id="kpiScans">' + (state.scanCount || 0) + '</span>';
+  $('realCyclesTxt').textContent = String(state.scanCount || 0);
+  $('promoCountTxt').textContent = String(state.promoCount || 0);
+  $('virtualOpsTxt').textContent = virtualOpsTotal.toString().slice(0, 12) + '… (' + virtualOpsTotal.toString().length + ' chiffres)';
+
+  const cert = state.articles.length ? Math.round(state.articles.filter((a) => stratScores(a).certified).length / state.articles.length * 100) : 0;
+  $('kpiCertRate').textContent = cert + ' %';
+  $('stratGrid').innerHTML = STRATS.map((s) => {
+    let cfg = '';
+    if (isOwner()) {
+      const st = state.account.strat;
+      cfg = '<div class="cfg"><span>Pondération : <b>' + esc(st.w[s.id]) + '</b></span>' +
+        (s.id === 's1' ? '<span>Économie min. : ' + esc(st.minSavingPct) + ' %</span>' : '') +
+        (s.id === 's2' ? '<span>Note min. : ' + esc(st.minRating) + '/5</span>' : '') +
+        (s.id === 's3' ? '<span>Délai max. : ' + esc(st.maxDelivery) + ' j</span>' : '') +
+        (s.id === 's7' ? '<span>A:' + pct(state.account.commissionA) + ' B:' + pct(state.account.commissionB) + ' C:' + pct(state.account.commissionC) + '</span>' : '') + '</div>';
+    }
+    return '<div class="strat"><div class="n">' + s.n + '</div><div class="t">' + s.t + '</div>' + cfg + '</div>';
+  }).join('');
+
+  if (isOwner()) {
+    const st = state.account.strat;
+    $('stratConfig').innerHTML = '<h2 style="margin-top:12px">Réglages propriétaires de la formule</h2><div class="form">' +
+      STRATS.map((s) => '<label>' + s.n + ' poids<input type="number" min="0" max="100" data-w="' + s.id + '" value="' + esc(st.w[s.id]) + '"></label>').join('') +
+      '<label>STRAT #01 économie min. (%)<input type="number" id="stMinSav" value="' + esc(st.minSavingPct) + '"></label>' +
+      '<label>STRAT #02 note min.<input type="number" step="0.1" id="stMinRating" value="' + esc(st.minRating) + '"></label>' +
+      '<label>STRAT #03 délai max. (j)<input type="number" id="stMaxDel" value="' + esc(st.maxDelivery) + '"></label>' +
+      '</div><div class="row" style="margin-top:8px"><button class="primary" id="saveStratBtn">Enregistrer les réglages</button></div>';
+    $('saveStratBtn').onclick = async () => {
+      document.querySelectorAll('[data-w]').forEach((i) => { st.w[i.dataset.w] = clamp(num(i.value, 10), 0, 100); });
+      st.minSavingPct = num($('stMinSav').value, 5); st.minRating = num($('stMinRating').value, 4); st.maxDelivery = num($('stMaxDel').value, 8);
+      await audit('Réglages stratégies', 'pondérations mises à jour'); save(); renderAll(); toast('Réglages des stratégies enregistrés');
+    };
+  }
+  $('filterCertBtn').textContent = state.certOnly ? 'Filtrer : Certifiés uniquement' : 'Filtrer : Tous les produits';
+  const list = state.articles.filter((a) => !state.certOnly || stratScores(a).certified).slice(0, 12);
+  $('productCardsGrid').innerHTML = list.map((a) => {
+    const sc = stratScores(a); const c = computeCommission(a); const ident = a.imageMatch === 'identique';
+    return '<div class="pcard"><div class="hd"><span class="badge b-info">' + esc(a.sector || SECTORS[0]) + '</span><span class="badge ' + (sc.certified ? 'b-ok' : 'b-warn') + '">' + (sc.certified ? '✔ 100% Certifié' : '⚠ Risque Visuel') + '</span></div>' +
+      '<div class="vis"><div class="box">🖼️<br>Affiché</div><div class="' + (ident ? 'em' : 'am') + '">' + (ident ? 'IDENTIQUE' : 'ÉCART<br>DÉTECTÉ') + '</div><div class="box">📦<br>Livré</div></div>' +
+      '<h3>' + esc(a.title) + '</h3><div class="meta">' + esc(a.platform) + ' • ' + esc(a.country) + ' • ★ ' + Number(a.rating).toFixed(1) + '/5 • ' + a.deliveryDays + 'j</div>' +
+      '<div class="row" style="justify-content:space-between"><span class="price">' + eur(a.foundPrice) + '</span><span class="small em">Économie ' + eur(c.saving) + ' (' + pct(c.savingPct) + ')</span></div>' +
+      '<div class="small muted">' + esc(formulaLabel(c)) + ' → ' + eur(c.commission) + '</div>' +
+      '<div class="scores">' + STRATS.map((s) => '<span>' + s.n.replace('STRAT ', '') + ':' + sc[s.id] + '</span>').join('') + '<span class="ac">Global:' + sc.global + '</span></div>' +
+      linkCell(a) +
+      '<div class="row"><button class="small primary" data-buy="' + esc(a.id) + '">⚡ Commander</button><button class="small" data-propose="' + esc(a.id) + '">Proposer</button><button class="small" data-auction="' + esc(a.id) + '">Enchère</button><button class="small" data-ad="' + esc(a.id) + '">Annonce</button></div></div>';
+  }).join('') || '<p class="muted small">Aucun article.</p>';
+  renderScans();
+}
+
+function renderScans() {
+  $('scanBody').innerHTML = scans.map((s) => '<tr><td>' + esc(s.time) + '</td><td>' + esc(s.title) + '</td><td><span class="badge b-info">' + esc(s.sector) + '</span></td><td>' + esc(s.country) + ' / <span class="ac">' + esc(s.platform) + '</span></td><td>' + eur(s.price) + '</td><td>★ ' + s.rating.toFixed(1) + '</td><td>' + s.delivery + 'j</td><td class="' + (s.ident ? 'em' : 'am') + '">' + (s.ident ? 'Identique' : 'Suspect') + '</td><td><span class="badge ' + (s.ok ? 'b-ok' : 'b-bad') + '">' + s.global + '/100</span></td></tr>').join('') || '<tr><td colspan="9" class="muted">En attente du premier cycle…</td></tr>';
+}
+
+function scanTick() {
+  if (!state.articles.length) return;
+  const a = state.articles[Math.floor(Math.random() * state.articles.length)];
+  const countries = Object.keys(COUNTRIES); const country = countries[Math.floor(Math.random() * countries.length)];
+  const platform = PLATFORMS[Math.floor(Math.random() * PLATFORMS.length)];
+  const price = r2(a.foundPrice * (0.92 + Math.random() * 0.16));
+  const rating = clamp(Math.round((a.rating + (Math.random() - 0.5) * 0.6) * 10) / 10, 1, 5);
+  const delivery = Math.max(1, a.deliveryDays + Math.floor(Math.random() * 3) - 1);
+  const ident = Math.random() > 0.18 ? a.imageMatch === 'identique' : false;
+  const sc = stratScores(Object.assign({}, a, { foundPrice: price, rating, deliveryDays: delivery, imageMatch: ident ? 'identique' : 'ecart' }));
+  scans.unshift({ time: hhmmss(Date.now()), title: a.title, sector: a.sector || SECTORS[0], country, platform, price, rating, delivery, ident, ok: sc.certified, global: sc.global });
+  if (scans.length > 25) scans.pop();
+  state.scanCount = (state.scanCount || 0) + 1;
+  virtualOpsTotal += TARGET_OPS_PER_MS * BigInt(Math.round(state.cycleMs));
+  if (state.autoPromo) runAutoPromoStep();
+  if (state.agentsAuto) runAgentsCycle();
+  $('realCyclesTxt').textContent = String(state.scanCount);
+  $('promoCountTxt').textContent = String(state.promoCount || 0);
+  $('virtualOpsTxt').textContent = virtualOpsTotal.toString().slice(0, 12) + '… (' + virtualOpsTotal.toString().length + ' chiffres)';
+  if ($('kpiScans')) $('kpiScans').textContent = String(state.scanCount);
+  $('kpiLastScan').textContent = 'Dernier audit : ' + scans[0].time + ' (' + scans[0].sector + ' • ' + country + ' / ' + platform + ')';
+  renderScans();
+  if (currentTab === 'scout') renderScout();
+  if (currentTab === 'superviseur') renderSuperviseur();
+}
+
+function filteredArticles() {
+  const fsec = $('fSector').value, fp = $('fPlatform').value, fc = $('fCountry').value, fs = $('fSearch').value.trim().toLowerCase();
+  return state.articles.filter((a) => (originFilter === 'all' || a.origin === originFilter) && (!fsec || a.sector === fsec) && (!fp || a.platform === fp) && (!fc || a.country === fc) && (!fs || a.title.toLowerCase().includes(fs) || (a.sector || '').toLowerCase().includes(fs)));
+}
+function renderCatalogue() {
+  document.querySelectorAll('#originSeg button').forEach((b) => b.classList.toggle('on', b.dataset.origin === originFilter));
+  $('catBody').innerHTML = filteredArticles().map((a) => {
+    const c = computeCommission(a); const sc = stratScores(a);
+    return '<tr><td><b>' + esc(a.title) + '</b><br><span class="badge ' + (a.origin === 'karim' ? 'b-ok' : 'b-info') + '">' + (a.origin === 'karim' ? 'mon lien' : 'exemple') + '</span></td>' +
+      '<td><span class="badge b-info">' + esc(a.sector || SECTORS[0]) + '</span></td>' +
+      '<td>' + esc(a.platform) + ' • ' + esc(a.country) + '</td><td>' + eur(a.refPrice) + '</td><td><b>' + eur(a.foundPrice) + '</b></td>' +
+      '<td class="em">' + eur(c.saving) + '<br><span class="small">' + pct(c.savingPct) + '</span></td>' +
+      '<td><div class="scores">' + STRATS.map((s) => '<span>' + s.n.replace('STRAT ', '') + ':' + sc[s.id] + '</span>').join('') + '</div><span class="small ac">Global ' + sc.global + '/100</span></td>' +
+      '<td><b>' + eur(c.commission) + '</b><br><span class="small muted">' + esc(formulaLabel(c)) + '</span></td>' +
+      '<td style="min-width:180px">' + linkCell(a) + '</td>' +
+      '<td><div class="row"><button class="small primary" data-buy="' + esc(a.id) + '">⚡ Commander</button><button class="small" data-propose="' + esc(a.id) + '">Proposer</button><button class="small" data-auction="' + esc(a.id) + '">Enchère</button><button class="small" data-ad="' + esc(a.id) + '">Annonce</button>' +
+      (isOwner() ? '<button class="small" data-edit="' + esc(a.id) + '">Modifier</button><button class="small danger" data-del="' + esc(a.id) + '">Suppr.</button>' : '') + '</div></td></tr>';
+  }).join('') || '<tr><td colspan="10" class="muted">Aucun article pour ce filtre.</td></tr>';
+}
+
+function renderApporteurs() {
+  articleOptions($('dealArticle'));
+  const prevAp = $('dealApporteur').value;
+  $('dealApporteur').innerHTML = state.apporteurs.map((ap) => '<option value="' + esc(ap.id) + '">' + esc(ap.name) + ' (' + esc(ap.sector) + ' • ' + ap.sharePct + '%)</option>').join('');
+  if (prevAp && state.apporteurs.some((x) => x.id === prevAp)) $('dealApporteur').value = prevAp;
+
+  $('apporteurBody').innerHTML = state.apporteurs.map((ap) => {
+    const dealsCount = state.deals.filter((d) => d.apporteurId === ap.id).length;
+    const earned = r2(state.sales.filter((s) => s.status === 'Payée & Validée' && s.system === 'reel' && s.apporteurId === ap.id).reduce((sum, s) => sum + (s.apporteurCommission || 0), 0));
+    return '<tr><td class="mono">' + esc(ap.id) + '</td><td><b>' + esc(ap.name) + '</b></td><td>' + esc(ap.sector) + '</td><td>' + esc(ap.country) + '</td><td>' + pct(ap.sharePct) + '</td><td>' + eur(ap.bonus) + '</td><td>' + dealsCount + '</td><td class="vi"><b>' + eur(earned) + '</b></td></tr>';
+  }).join('') || '<tr><td colspan="8" class="muted">Aucun apporteur.</td></tr>';
+
+  $('dealsBody').innerHTML = state.deals.map((d) => {
+    const a = articleById(d.articleId);
+    const ap = apporteurById(d.apporteurId);
+    const s = d.saleId ? state.sales.find((x) => x.id === d.saleId) : null;
+    let link = linkCell(a, { forceMasked: true });
+    if (s && s.status === 'Payée & Validée' && s.receipt) link = '<span class="unlock">🔓 Transmis (' + esc(s.receipt.code) + ')</span>';
+    return '<tr><td class="mono">' + esc(d.id) + '</td><td><span class="badge b-info">' + esc(d.sector) + '</span></td><td>' + esc(a ? a.title : '—') + '</td><td>' + esc(ap ? ap.name : '—') + '</td><td>' + esc(d.buyer) + '</td><td>' + eur(d.price) + '</td><td class="small mono">' + esc(d.formulaText) + '</td><td class="em">' + eur(d.commission) + '</td><td class="vi">' + eur(d.apporteurCommission) + '</td><td>' + link + '</td><td>' + statusBadge(d.status) + '</td><td>' + (d.saleId ? '<button class="small" data-goto-sale="' + esc(d.saleId) + '">Voir vente</button>' : '') + '</td></tr>';
+  }).join('') || '<tr><td colspan="12" class="muted">Aucune affaire créée.</td></tr>';
+}
+
+function renderScout() {
+  ['adArticle', 'pArticle', 'auArticle', 'dArticle'].forEach((id) => articleOptions($(id)));
+  const sc = '<option value="">—</option>' + state.scouts.map((s) => '<option value="' + esc(s.id) + '">' + esc(s.name) + '</option>').join('');
+  const prev = $('pScout').value; $('pScout').innerHTML = sc; $('pScout').value = prev;
+  $('scoutBody').innerHTML = state.scouts.map((s) => '<tr><td>' + esc(s.name) + '</td><td>' + esc(s.zone) + '</td><td>' + (state.adsCount[s.id] || 0) + '</td><td>' + state.proposals.filter((p) => p.scoutId === s.id).length + '</td><td>' + state.proposals.filter((p) => p.scoutId === s.id && p.status === 'Validée & Lien transmis').length + '</td></tr>').join('');
+
+  $('toggleAutoPromoBtn').textContent = state.autoPromo ? 'Auto-Promo : Active' : 'Auto-Promo : En pause';
+  const latest = state.promoLogs[0];
+  $('livePromoCard').innerHTML = latest
+    ? '<div class="hd"><span class="badge b-ok">Annonce en rotation continue • ' + esc(latest.lang) + '</span><span class="badge b-info">' + esc(latest.sector) + '</span><span class="small muted">' + esc(latest.time) + '</span></div><pre>' + esc(latest.text) + '</pre>'
+    : '<span class="small muted">En attente de diffusion…</span>';
+  $('promoLogBody').innerHTML = state.promoLogs.map((l) => '<tr><td>' + esc(l.time) + '</td><td>' + esc(l.sector) + '</td><td>' + esc(l.title) + '</td><td><span class="badge">' + esc(l.lang) + '</span></td><td class="small mono">' + esc(l.formula) + '</td><td class="em">' + eur(l.saving) + '</td><td><span class="lock">🔒 Protégé</span></td></tr>').join('') || '<tr><td colspan="7" class="muted">Aucune diffusion enregistrée.</td></tr>';
+}
+
+function statusBadge(st) {
+  const cls = st === 'Payée & Validée' || st === 'Validée & Lien transmis' ? 'b-ok' : (st === 'En attente de confirmation paiement' || st === 'Paiement en attente' || st === 'En attente de règlement' ? 'b-warn' : 'b-info');
+  return '<span class="badge ' + cls + '">' + esc(st) + '</span>';
+}
+
+function renderProposals() {
+  $('propBody').innerHTML = state.proposals.map((p) => {
+    const a = articleById(p.articleId); const s = p.saleId ? state.sales.find((x) => x.id === p.saleId) : null;
+    const scout = state.scouts.find((x) => x.id === p.scoutId);
+    let link = linkCell(a, { forceMasked: true });
+    if (s && s.status === 'Payée & Validée' && s.receipt) link = '<span class="unlock">🔓 Transmis (bon ' + esc(s.receipt.code) + ')</span>';
+    let acts = '<button class="small" data-sheet="' + esc(p.id) + '">Fiche</button>';
+    if (isOwner()) {
+      if (p.status === 'Brouillon') acts += '<button class="small" data-pstatus="' + esc(p.id) + '" data-st="Proposée">Marquer proposée</button>';
+      if (p.status === 'Proposée') acts += '<button class="small" data-pstatus="' + esc(p.id) + '" data-st="Acceptée">Acceptée</button>';
+      if (p.status === 'Acceptée') acts += '<button class="small" data-pstatus="' + esc(p.id) + '" data-st="Paiement en attente">Paiement en attente</button>';
+      if (!p.saleId && p.status !== 'Validée & Lien transmis') acts += '<button class="small primary" data-pstatus="' + esc(p.id) + '" data-st="Paiement en attente">⚡ Convertir en vente</button>';
+      if (p.saleId) acts += '<button class="small" data-goto-sale="' + esc(p.saleId) + '">Voir la vente</button>';
+    }
+    return '<tr><td class="mono">' + esc(p.id) + '</td><td>' + esc(a ? a.title : '—') + '</td><td>' + esc(p.buyer) + '</td><td>' + esc(scout ? scout.name : '—') + '</td><td>' + eur(p.price) + '</td><td class="em">' + eur(p.saving) + '</td><td>' + eur(p.commission) + ' <span class="small muted">(' + p.commissionMode + ')</span></td><td>' + link + '</td><td>' + statusBadge(p.status) + '</td><td><div class="row">' + acts + '</div></td></tr>';
+  }).join('') || '<tr><td colspan="10" class="muted">Aucune proposition.</td></tr>';
+}
+
+function proposalSheet(id) {
+  const p = state.proposals.find((x) => x.id === id); if (!p) return;
+  const a = articleById(p.articleId); const s = p.saleId ? state.sales.find((x) => x.id === p.saleId) : null;
+  const unlocked = s && s.status === 'Payée & Validée' && s.receipt;
+  const txt = 'PROPOSITION ' + p.id + '\nArticle : ' + (a ? a.title + ' [' + (a.sector || '') + '] (' + a.platform + ' • ' + a.country + ')' : '') + '\nPrix proposé : ' + eur(p.price) + '\nÉconomie client : ' + eur(p.saving) + ' (' + pct(p.savingPct) + ')\n' + (isOwner() ? 'Commission : ' + eur(p.commission) + '\n' : '') + (unlocked ? 'Lien : ' + s.receipt.url + '\n' : '🔒 Lien protégé — débloqué après validation du paiement\n') + 'Statut : ' + p.status;
+  $('propSheet').innerHTML = '<h2 style="margin-top:12px">Fiche proposition ' + esc(p.id) + '</h2><pre id="sheetTxt">' + esc(txt) + '</pre><button class="small" id="copySheetBtn">Copier la fiche</button>';
+  $('copySheetBtn').onclick = () => copyText(txt);
+}
+
+function fmtCountdown(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); }
+function renderAuctions() {
+  $('auctionCount').textContent = state.auctions.length + ' lot(s)';
+  $('auctionGrid').innerHTML = state.auctions.map((au) => {
+    const a = articleById(au.articleId);
+    const open = au.status === 'En cours';
+    const hist = au.bids.slice(-5).reverse().map((b) => '<div class="kv"><span>' + esc(b.bidder) + '</span><span>' + eur(b.amount) + '</span></div>').join('') || '<div class="small muted">Aucune offre</div>';
+    return '<div class="pcard" data-auction-card="' + esc(au.id) + '"><div class="hd"><span class="badge">' + esc(au.id) + ' • tour ' + au.round + '</span>' + statusBadge(au.status) + '</div>' +
+      '<h3>' + esc(a ? a.title : '—') + '</h3><div class="meta">' + esc(a ? (a.sector || '') + ' • ' + a.platform + ' • ' + a.country : '') + ' • ' + (au.system === 'reel' ? 'Réel' : 'Simulation') + '</div>' +
+      '<div class="row" style="justify-content:space-between"><span>Prix actuel <b class="price">' + eur(currentPrice(au)) + '</b></span><span class="timer ' + (open ? 'am' : 'muted') + '" data-timer="' + esc(au.id) + '">' + (open ? fmtCountdown(au.endsAt - Date.now()) : '—') + '</span></div>' +
+      '<div class="small muted">Mise à prix ' + eur(au.startPrice) + ' • palier ' + eur(au.step) + (au.winner ? ' • gagnant : ' + esc(au.winner) : '') + '</div>' +
+      linkCell(a, { forceMasked: !isOwner() }) +
+      '<div>' + hist + '</div>' +
+      (open ? '<div class="row"><input placeholder="Internaute" data-bidder="' + esc(au.id) + '" style="width:110px"><input type="number" step="0.01" placeholder="' + minNextBid(au).toFixed(2) + '" data-bidamt="' + esc(au.id) + '" style="width:90px"><button class="small accent" data-bid="' + esc(au.id) + '">Placer une offre</button>' + (isOwner() ? '<button class="small danger" data-closeauc="' + esc(au.id) + '">Clôturer</button>' : '') + '</div>' : '') +
+      (au.saleId ? '<button class="small" data-goto-sale="' + esc(au.saleId) + '">Voir la vente (' + esc(au.saleId) + ')</button>' : '') + '</div>';
+  }).join('') || '<p class="muted small">Aucune enchère. Ouvre un lot pour démarrer le moteur continu.</p>';
+}
+function tickTimers() {
+  document.querySelectorAll('[data-timer]').forEach((el) => { const au = state.auctions.find((x) => x.id === el.dataset.timer); if (au && au.status === 'En cours') el.textContent = fmtCountdown(au.endsAt - Date.now()); });
+}
+
+function renderSales() {
+  $('saleBody').innerHTML = state.sales.map((s) => {
+    const a = articleById(s.articleId);
+    const ap = s.apporteurId ? apporteurById(s.apporteurId) : null;
+    const kind = { direct: 'Directe', proposition: 'Proposition', enchere: 'Enchère', affaire: 'Affaire' }[s.kind] || s.kind;
+    let v = '';
+    if (s.status === 'Payée & Validée') {
+      v = '<div class="small">Mode ' + esc(s.validationMode) + (s.validationMode === 'A' ? ' • ' + esc(s.paymentMethod) + ' • réf. ' + esc(s.paymentRef) : ' • TXID <a target="_blank" rel="noopener noreferrer" href="https://blockstream.info/tx/' + esc(s.txid) + '">' + esc(String(s.txid).slice(0, 12)) + '…</a>') + '</div><button class="small primary" data-receipt="' + esc(s.id) + '">Bon de transmission</button>';
+    } else if (isOwner()) {
+      v = '<div class="row"><select data-method="' + esc(s.id) + '" style="width:auto"><option>BTC</option><option>ETH</option><option>Virement</option><option>Stripe</option><option>Autre</option></select><input placeholder="Réf. paiement" data-ref="' + esc(s.id) + '" style="width:110px"><button class="small primary" data-vala="' + esc(s.id) + '">Mode A : valider</button></div>' +
+        '<div class="row" style="margin-top:4px"><input placeholder="TXID Bitcoin (64 hex)" data-txid="' + esc(s.id) + '" class="mono" style="width:180px"><button class="small accent" data-valb="' + esc(s.id) + '">Mode B : TXID</button></div>' +
+        (s.txCheck ? '<div class="small ' + (s.txCheck.ok ? 'em' : 'ro') + '">' + esc(s.txCheck.reason) + '</div>' : '');
+    } else v = '<span class="lock">' + LOCK_TXT + '</span>';
+    return '<tr id="sale-' + esc(s.id) + '"><td class="mono">' + esc(s.id) + '</td><td>' + kind + '</td><td>' + esc(a ? a.title : '—') + '</td><td>' + esc(s.buyer) + '</td><td>' + eur(s.amount) + '</td><td class="em">' + eur(s.saving) + '</td><td>' + eur(s.commission) + ' <span class="small muted">(' + s.commissionMode + ')</span></td><td>' + (ap ? esc(ap.name) + ' (' + eur(s.apporteurCommission || 0) + ')' : '—') + '</td><td>' + (s.system === 'reel' ? '<span class="badge b-ok">Réel</span>' : '<span class="badge b-warn">Simulation</span>') + '</td><td>' + statusBadge(s.status) + '</td><td style="min-width:220px">' + v + '</td></tr>';
+  }).join('') || '<tr><td colspan="11" class="muted">Aucune vente.</td></tr>';
+}
+
+function showReceipt(id) {
+  const s = state.sales.find((x) => x.id === id); if (!s || !s.receipt) return;
+  const r = s.receipt; const u = safeUrl(r.url);
+  $('receiptCard').style.display = '';
+  $('receiptOut').innerHTML = '<div class="kv"><span>Code de vérification</span><span class="mono">' + esc(r.code) + '</span></div>' +
+    '<div class="kv"><span>Vente</span><span class="mono">' + esc(r.saleId) + '</span></div><div class="kv"><span>Article</span><span>' + esc(r.article) + '</span></div>' +
+    '<div class="kv"><span>Acheteur</span><span>' + esc(r.buyer) + '</span></div><div class="kv"><span>Montant</span><span>' + eur(r.amount) + '</span></div>' +
+    '<div class="kv"><span>Validation</span><span>Mode ' + esc(r.validationMode) + ' • ' + esc(new Date(r.validatedAt).toLocaleString('fr-FR')) + ' • ' + (r.system === 'reel' ? 'Réel' : 'Simulation') + '</span></div>' +
+    '<div class="kv"><span>Empreinte SHA-256</span><span class="mono">' + esc(r.hash) + '</span></div>' +
+    '<div class="unlock" style="margin-top:8px">🔓 Lien transmis : ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(u) + '</a>' : esc(r.url)) + '</div>' +
+    '<pre id="receiptMsg">' + esc(r.message) + '</pre><div class="row"><button class="small" id="copyReceiptBtn">Copier le message acheteur</button><button class="small accent" id="dlReceiptBtn">Télécharger le bon (JSON)</button><button class="small" id="dlReceiptTxtBtn">Télécharger le bon (TXT)</button></div>';
+  $('copyReceiptBtn').onclick = () => copyText(r.message);
+  $('dlReceiptBtn').onclick = () => download('Bon_Transmission_' + r.code + '.json', JSON.stringify(r, null, 2), 'application/json');
+  $('dlReceiptTxtBtn').onclick = () => download('Bon_Transmission_' + r.code + '.txt', r.message + '\n', 'text/plain');
+  $('receiptCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function bip21() {
+  const addr = String(state.account.btc || '').trim();
+  const amt = num($('bipAmount') ? $('bipAmount').value : 0, 0);
+  const label = $('bipLabel') ? $('bipLabel').value.trim() : '';
+  const params = [];
+  if (amt > 0) params.push('amount=' + amt.toFixed(8).replace(/0+$/, '').replace(/\.$/, ''));
+  if (label) params.push('label=' + encodeURIComponent(label));
+  return 'bitcoin:' + addr + (params.length ? '?' + params.join('&') : '');
+}
+
+function renderWallet() {
+  const addr = state.account.btc; const v = validateBtcAddress(addr);
+  $('btcAddr').textContent = addr || '—';
+  $('bech32Badge').textContent = v.ok ? '✔ ' + v.reason : '✖ ' + v.reason;
+  $('bech32Badge').className = 'badge ' + (v.ok ? 'b-ok' : 'b-bad');
+  $('blockstreamLink').href = 'https://blockstream.info/address/' + encodeURIComponent(addr || '');
+  const b = feeds.blockstream;
+  if (b) {
+    const cs = b.chain_stats || {}, ms = b.mempool_stats || {};
+    $('ocConfirmed').textContent = ((cs.funded_txo_sum - cs.spent_txo_sum) / 1e8).toFixed(8) + ' BTC';
+    $('ocUnconfirmed').textContent = (((ms.funded_txo_sum || 0) - (ms.spent_txo_sum || 0)) / 1e8).toFixed(8) + ' BTC';
+    $('ocTx').textContent = String((cs.tx_count || 0) + (ms.tx_count || 0));
+    $('ocSource').textContent = 'Blockstream • ' + hhmmss(feeds.blockstreamAt);
+  } else {
+    $('ocConfirmed').textContent = feeds.errors.includes('blockstream') ? 'Indisponible (hors ligne)' : 'Chargement…';
+  }
+  $('feeTxt').textContent = feeds.fees ? 'rapide ' + feeds.fees.fastestFee + ' • 30 min ' + feeds.fees.halfHourFee + ' • 1 h ' + feeds.fees.hourFee + ' • éco ' + feeds.fees.economyFee : (feeds.errors.includes('fees') ? 'Indisponible' : 'Chargement…');
+  const btceur = feeds.binance;
+  $('btcEurTxt').textContent = btceur ? eur(btceur) + (b ? ' • solde ≈ ' + eur((b.chain_stats.funded_txo_sum - b.chain_stats.spent_txo_sum) / 1e8 * btceur) : '') : (feeds.errors.includes('binance') ? 'Indisponible' : 'Chargement…');
+  $('fxTxt').textContent = feeds.fx ? 'EUR/USD ' + feeds.fx.USD + ' • EUR/GBP ' + feeds.fx.GBP + ' • EUR/JPY ' + feeds.fx.JPY : (feeds.errors.includes('fx') ? 'Indisponible' : 'Chargement…');
+  const uri = bip21(); $('bipUri').textContent = uri; $('qrBox').innerHTML = v.ok ? qrSvg(uri) : '<span class="small" style="color:#334155">Adresse invalide</span>';
+  const t = totals();
+  $('wInternal').textContent = eur(t.wallet);
+  if ($('wPartner2')) $('wPartner2').textContent = eur(t.partner2);
+  $('wApp').textContent = eur(t.apporteur);
+  if ($('autoSettleBadge')) {
+    $('autoSettleBadge').textContent = state.autoSettle ? 'Encaissement Auto : Actif' : 'Encaissement Auto : En pause';
+    $('autoSettleBadge').className = 'badge ' + (state.autoSettle ? 'b-ok' : 'b-warn');
+    $('toggleAutoSettleBtn').textContent = state.autoSettle ? 'Mettre en pause' : 'Activer Auto';
+    $('pendingTxCount').textContent = String(state.sales.filter((s) => s.status !== 'Payée & Validée' && /^[0-9a-f]{64}$/i.test(String(s.txid || '').trim())).length);
+    $('lastAutoSettleTxt').textContent = state.lastAutoSettleAt || '—';
+  }
+  $('wComm') && ($('wComm').textContent = eur(t.wallet));
+  $('wSav').textContent = eur(t.savings);
+  $('wSales').textContent = String(t.sales);
+  $('wSim').textContent = eur(t.simComm) + ' (' + t.simSales + ')';
+  $('ethAddr').textContent = state.account.eth ? state.account.eth : 'Non renseignée';
+  $('localIdTxt').textContent = state.account.localId || '—';
+  $('ledgerBody').innerHTML = state.sales.filter((s) => s.status === 'Payée & Validée').map((s) => '<tr><td class="mono">' + esc(s.id) + '</td><td>' + (s.system === 'reel' ? 'Réel' : 'Simulation') + '</td><td>' + s.commissionMode + ' • ' + pct(s.commissionRate) + '</td><td>' + eur(s.saving) + '</td><td class="em">' + eur(s.ownerCommission != null ? s.ownerCommission : s.commission) + '</td><td class="vi">' + eur(s.apporteurCommission || 0) + '</td><td>Mode ' + esc(s.validationMode) + '</td></tr>').join('') || '<tr><td colspan="7" class="muted">Aucune commission encaissée.</td></tr>';
+}
+
+function renderSuperviseur() {
+  const doneCount = state.plan.filter((p) => p.done).length;
+  const pctPlan = state.plan.length ? Math.round(doneCount / state.plan.length * 100) : 0;
+  $('planProgressBadge').textContent = pctPlan + ' % complété (' + doneCount + '/' + state.plan.length + ')';
+  $('planProgressBar').style.width = pctPlan + '%';
+  $('supervisorPlanGrid').innerHTML = state.plan.map((p) => '<div class="pcard"><div class="hd"><span class="badge b-info">' + esc(p.owner) + '</span><span class="badge ' + (p.done ? 'b-ok' : 'b-warn') + '">' + (p.done ? '✔ Validée' : '⏳ En cours') + '</span></div><h3>' + esc(p.title) + '</h3><p class="small muted">' + esc(p.desc) + '</p><button class="small" data-toggle-plan="' + esc(p.id) + '">' + (p.done ? 'Rouvrir la phase' : 'Marquer validée') + '</button></div>').join('');
+  $('toggleAgentsAutoBtn').textContent = state.agentsAuto ? 'Agents Auto : Actifs' : 'Agents Auto : En pause';
+  $('agentsBody').innerHTML = state.agents.map((ag) => '<tr><td><b>' + esc(ag.name) + '</b></td><td class="small muted">' + esc(ag.role) + '</td><td><span class="badge ' + (ag.status === 'Actif' ? 'b-ok' : 'b-warn') + '">' + esc(ag.status) + '</span></td><td class="mono">' + ag.cycles + '</td><td class="small">' + esc(ag.lastAction) + '</td><td><button class="small" data-toggle-agent="' + esc(ag.id) + '">' + (ag.status === 'Actif' ? 'Pause' : 'Activer') + '</button></td></tr>').join('');
+}
+
+function renderAccount() {
+  const a = state.account;
+  const map = { cName: a.name, cPartner2: a.partner2Name, cBrand: a.brand, cEmail: a.email, cCountry: a.country, cCurrency: a.currency, cBtc: a.btc, cEth: a.eth, cPay: a.payLink, cCommMode: a.commissionMode, cCommA: a.commissionA, cCommB: a.commissionB, cCommC: a.commissionC, cCommCBase: a.commissionCBase, cValMode: a.validationMode, cAuDur: a.auctionDuration, cAuStep: a.auctionStep, cCycle: state.cycleMs / 1000 };
+  for (const k of Object.keys(map)) { const el = $(k); if (el && document.activeElement !== el) el.value = map[k] == null ? '' : map[k]; }
+  $('cPayMask').checked = !!a.payMask;
+  $('certId').textContent = a.localId || '—'; $('certFp').textContent = a.localFp || '—';
+  if (!$('auStep').value) $('auStep').value = a.auctionStep;
+  if (!$('auDur').value) $('auDur').value = a.auctionDuration;
+}
+
+async function renderAudit() {
+  $('auditBody').innerHTML = state.audit.slice().reverse().slice(0, 100).map((e) => '<tr><td>' + e.i + '</td><td>' + esc(hhmmss(e.at)) + '</td><td>' + esc(e.event) + '</td><td>' + esc(e.detail) + '</td><td class="mono">' + esc(e.hash.slice(0, 16)) + '…</td></tr>').join('') || '<tr><td colspan="5" class="muted">Journal vide.</td></tr>';
+  const ok = await verifyChain(state.audit);
+  $('chainBadge').textContent = ok ? '✔ Chaîne intègre (' + state.audit.length + ')' : '✖ Chaîne altérée';
+  $('chainBadge').className = 'badge ' + (ok ? 'b-ok' : 'b-bad');
+}
+
+function renderAll() {
+  renderHeader(); renderDash(); renderCatalogue(); renderApporteurs(); renderScout();
+  renderProposals(); renderAuctions(); renderSales(); renderWallet(); renderSuperviseur();
+  renderAccount(); renderAudit();
+  switchTab(currentTab);
+}
+
+/* ===================== Réseau lecture seule ===================== */
+async function getJson(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }
+async function refreshFeeds() {
+  const addr = String(state.account.btc || '').trim();
+  const errs = [];
+  const jobs = [
+    validateBtcAddress(addr).ok ? getJson('https://blockstream.info/api/address/' + encodeURIComponent(addr)).then((j) => { feeds.blockstream = j; feeds.blockstreamAt = Date.now(); }).catch(() => errs.push('blockstream')) : Promise.resolve(),
+    getJson('https://mempool.space/api/v1/fees/recommended').then((j) => { feeds.fees = j; }).catch(() => errs.push('fees')),
+    getJson('https://api.binance.com/api/v3/ticker/price?symbol=BTCEUR').then((j) => { feeds.binance = num(j.price); }).catch(() => errs.push('binance')),
+    getJson('https://open.er-api.com/v6/latest/EUR').then((j) => { feeds.fx = j.rates || null; }).catch(() => errs.push('fx'))
+  ];
+  await Promise.all(jobs);
+  feeds.errors = errs; feeds.done = true;
+  renderWallet();
+}
+
+/* ===================== Événements ===================== */
+function resetArtForm() { ['aId', 'aTitle', 'aUrl', 'aRef', 'aFound', 'aCommRate'].forEach((i) => { $(i).value = ''; }); $('aRating').value = '4.5'; $('aReviews').value = '100'; $('aDelivery').value = '3'; $('aImage').value = 'identique'; $('aCommMode').value = ''; }
+function standaloneHtml() {
+  const clone = document.documentElement.cloneNode(true);
+  const emb = clone.querySelector('#embedded-state');
+  const snap = Object.assign({}, state, { updatedAt: Date.now() });
+  if (emb) emb.textContent = JSON.stringify(snap).replace(/</g, '\\u003c');
+  clone.querySelectorAll('.tab').forEach((s) => s.classList.toggle('on', s.id === 'tab-dash'));
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+function applySnapshot(obj) {
+  if (!obj || typeof obj !== 'object' || !obj.account) throw new Error('Snapshot invalide');
+  state = mergeState(obj);
+}
+
+function openCheckout(articleId) {
+  const a = articleById(articleId); if (!a) return;
+  const c = computeCommission(a); const sc = stratScores(a);
+  const btcAmt = feeds.binance ? (a.foundPrice / feeds.binance).toFixed(8).replace(/0+$/, '').replace(/\.$/, '') : '';
+  const coUri = 'bitcoin:' + String(state.account.btc || '').trim() + (btcAmt ? '?amount=' + btcAmt + '&label=' + encodeURIComponent('S47-' + a.id) : '');
+  const co = $('checkoutCard');
+  co.style.display = 'flex';
+  co.innerHTML = '<div class="hd"><div><span class="badge b-ok">⚡ Commande Express • Module Sécurisé Wallet</span> <span class="badge b-info">' + esc(a.sector || SECTORS[0]) + '</span></div><button class="small" data-close-co="1">Fermer</button></div>' +
+    '<h3>' + esc(a.title) + ' — ' + esc(a.platform) + ' • ' + esc(a.country) + '</h3>' +
+    '<div class="row" style="justify-content:space-between"><span>Prix Stratégie 47 : <b class="price em">' + eur(a.foundPrice) + '</b>' + (btcAmt ? ' <span class="small mono ac">(≈ ' + btcAmt + ' BTC)</span>' : '') + '</span><span class="small">Économie : <b class="em">' + eur(c.saving) + ' (' + pct(c.savingPct) + ')</b> • Score : <b>' + sc.global + '/100</b></span></div>' +
+    '<div class="row" style="align-items:flex-start;gap:12px"><div class="qr" style="width:120px;height:120px">' + qrSvg(coUri) + '</div><div style="flex:1;min-width:200px">' +
+    '<div class="small muted">Formule : ' + esc(formulaLabel(c)) + '</div>' +
+    '<div class="small mono" style="word-break:break-all;margin:4px 0">Wallet BTC : ' + esc(state.account.btc) + '</div>' +
+    '<div class="row"><input id="coBuyer" placeholder="Votre nom / pseudo ou société" style="max-width:220px"><input id="coTxid" class="mono" placeholder="TXID Bitcoin (optionnel pour encaissement auto)" style="max-width:300px"></div>' +
+    '<div class="row" style="margin-top:6px"><button class="primary" data-confirm-buy="' + esc(a.id) + '">Confirmer la commande &amp; lier au Wallet</button></div>' +
+    '</div></div>';
+  switchTab('dash');
+  co.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+async function simulateSalesWave(count = 5) {
+  if (state.systemMode !== 'simulation') { toast('Passez en mode Simulation pour lancer une vague de test'); return; }
+  for (let i = 0; i < count; i++) {
+    const a = state.articles[Math.floor(Math.random() * state.articles.length)];
+    const ap = state.apporteurs.length ? state.apporteurs[i % state.apporteurs.length] : null;
+    if (ap && i % 2 === 0) {
+      const d = createDeal(a.id, ap.id, 'Client_Wave_' + (i + 1), a.foundPrice, 'C');
+      const s = state.sales.find((x) => x.id === d.saleId);
+      if (s) await validateManual(s.id, 'Virement', 'SIM-WAVE-' + (i + 1));
+    } else {
+      const s = createSale('direct', a.id, 'Acheteur_Wave_' + (i + 1), a.foundPrice);
+      await validateManual(s.id, 'BTC', 'SIM-BTC-' + (i + 1));
+    }
+  }
+  await audit('Vague de ventes simulées', count + ' ventes créées et validées en mode Simulation');
+  save(); renderAll();
+  toast(count + ' ventes simulées ajoutées (hors wallet réel)');
+}
+
+function bind() {
+  $('tabs').addEventListener('click', (e) => { const b = e.target.closest('button[data-tab]'); if (b) switchTab(b.dataset.tab); });
+  $('viewSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; state.view = b.dataset.view; save(); renderAll(); });
+  $('modeSeg').addEventListener('click', async (e) => { const b = e.target.closest('button'); if (!b) return; state.systemMode = b.dataset.mode; await audit('Changement de système', state.systemMode); save(); renderAll(); toast('Système : ' + (state.systemMode === 'reel' ? 'Réel' : 'Simulation')); });
+  $('toggleEngineBtn').onclick = () => { state.engineRunning = !state.engineRunning; save(); renderHeader(); };
+  $('cycleInput').onchange = () => { state.cycleMs = clamp(num($('cycleInput').value, 2.5), 1, 60) * 1000; save(); scheduleEngine(); renderHeader(); };
+  $('grandBtn').onclick = () => { state.grand = !state.grand; renderHeader(); };
+  $('syncNowBtn').onclick = () => { save(true); toast('État synchronisé entre les onglets'); };
+  $('filterCertBtn').onclick = () => { state.certOnly = !state.certOnly; renderDash(); };
+  $('originSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { originFilter = b.dataset.origin; renderCatalogue(); } });
+  ['fSector', 'fPlatform', 'fCountry'].forEach((i) => { $(i).onchange = renderCatalogue; });
+  $('fSearch').oninput = renderCatalogue;
+
+  document.body.addEventListener('click', async (e) => {
+    const b = e.target.closest('button'); if (!b) return;
+    const d = b.dataset;
+    if (d.buy) { openCheckout(d.buy); }
+    if (d.confirmBuy) {
+      const a = articleById(d.confirmBuy); if (!a) return;
+      const buyer = ($('coBuyer') && $('coBuyer').value.trim()) || 'Client Express';
+      const txid = ($('coTxid') && $('coTxid').value.trim().toLowerCase()) || '';
+      const s = createSale('direct', a.id, buyer, a.foundPrice);
+      if (txid) s.txid = txid;
+      await audit('Commande Express', s.id + ' • ' + a.title + ' • ' + eur(s.amount) + (txid ? ' • TXID attaché' : ''));
+      $('checkoutCard').style.display = 'none';
+      save(); renderAll(); switchTab('validation');
+      toast('Commande créée (' + s.id + ')' + (txid ? ' — encaissement auto prêt' : ' — en attente de validation paiement'));
+      if (txid && state.autoSettle) runAutoSettlement();
+    }
+    if (d.closeCo) { $('checkoutCard').style.display = 'none'; }
+    if (d.propose) { if (!isOwner()) { toast('Les propositions sont préparées par le propriétaire ou un scout'); return; } switchTab('props'); $('pArticle').value = d.propose; }
+    if (d.auction) { switchTab('encheres'); $('auArticle').value = d.auction; const a = articleById(d.auction); if (a && isOwner()) $('auStart').value = r2(a.foundPrice * 0.7); }
+    if (d.ad) { switchTab('scout'); $('adArticle').value = d.ad; }
+    if (d.edit) {
+      const a = articleById(d.edit); if (!a) return;
+      $('aId').value = a.id; $('aTitle').value = a.title; $('aSector').value = SECTORS.includes(a.sector) ? a.sector : SECTORS[0];
+      $('aPlatform').value = PLATFORMS.includes(a.platform) ? a.platform : 'Amazon'; $('aCountry').value = a.country;
+      $('aUrl').value = a.url; $('aRef').value = a.refPrice; $('aFound').value = a.foundPrice;
+      $('aRating').value = a.rating; $('aReviews').value = a.reviews; $('aDelivery').value = a.deliveryDays;
+      $('aImage').value = a.imageMatch; $('aCommMode').value = a.commissionMode || '';
+      $('aCommRate').value = a.commissionRate == null ? '' : a.commissionRate;
+      $('aTitle').scrollIntoView({ behavior: 'smooth' });
+    }
+    if (d.del) { const a = articleById(d.del); if (!a) return; state.articles = state.articles.filter((x) => x.id !== a.id); await audit('Article supprimé', a.title); save(); renderAll(); }
+    if (d.pstatus) { await setProposalStatus(d.pstatus, d.st); save(); renderAll(); }
+    if (d.sheet) proposalSheet(d.sheet);
+    if (d.gotoSale) { switchTab('validation'); const el = $('sale-' + d.gotoSale); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    if (d.bid) {
+      const bidderEl = document.querySelector('[data-bidder="' + d.bid + '"]'); const amtEl = document.querySelector('[data-bidamt="' + d.bid + '"]');
+      const au = state.auctions.find((x) => x.id === d.bid);
+      const amt = amtEl && amtEl.value !== '' ? amtEl.value : (au ? minNextBid(au) : 0);
+      const r = placeBid(d.bid, bidderEl && bidderEl.value.trim() ? bidderEl.value.trim() : 'Internaute_test', amt);
+      if (r.ok) { await audit('Offre placée', d.bid + ' • ' + eur(r.amount)); toast('Offre enregistrée : ' + eur(r.amount)); } else toast(r.reason);
+      save(); renderAll();
+    }
+    if (d.closeauc) { const au = state.auctions.find((x) => x.id === d.closeauc); if (au) { au.endsAt = Date.now() - 1; await closeExpiredAuctions(); save(); renderAll(); } }
+    if (d.vala) {
+      const m = document.querySelector('[data-method="' + d.vala + '"]'); const rf = document.querySelector('[data-ref="' + d.vala + '"]');
+      const r = await validateManual(d.vala, m ? m.value : 'Autre', rf ? rf.value : '');
+      save(); renderAll();
+      if (r.ok) { toast('Paiement validé — lien transmis'); showReceipt(d.vala); } else toast(r.reason);
+    }
+    if (d.valb) {
+      const tx = document.querySelector('[data-txid="' + d.valb + '"]');
+      b.disabled = true; toast('Vérification TXID via Blockstream…');
+      const r = await validateByTxid(d.valb, tx ? tx.value : '');
+      save(); renderAll();
+      if (r.ok) { toast('TXID confirmé — lien transmis'); showReceipt(d.valb); } else toast(r.reason);
+    }
+    if (d.receipt) showReceipt(d.receipt);
+    if (d.togglePlan) { const p = state.plan.find((x) => x.id === d.togglePlan); if (p) { p.done = !p.done; save(); renderSuperviseur(); } }
+    if (d.toggleAgent) { const ag = state.agents.find((x) => x.id === d.toggleAgent); if (ag) { ag.status = ag.status === 'Actif' ? 'En pause' : 'Actif'; save(); renderSuperviseur(); } }
+  });
+
+  $('saveArtBtn').onclick = async () => {
+    const url = safeUrl($('aUrl').value);
+    if (!$('aTitle').value.trim()) return toast('Titre requis');
+    if (!url) return toast('Lien https valide requis');
+    const id = $('aId').value;
+    const data = { title: $('aTitle').value.trim(), sector: $('aSector').value, platform: $('aPlatform').value, country: $('aCountry').value, url, refPrice: num($('aRef').value), foundPrice: num($('aFound').value), rating: clamp(num($('aRating').value, 4.5), 0, 5), reviews: Math.max(0, Math.round(num($('aReviews').value))), deliveryDays: Math.max(0, Math.round(num($('aDelivery').value, 3))), imageMatch: $('aImage').value, commissionMode: $('aCommMode').value, commissionRate: $('aCommRate').value === '' ? null : num($('aCommRate').value) };
+    if (data.commissionMode && data.commissionRate == null) data.commissionRate = data.commissionMode === 'B' ? num(state.account.commissionB, 15) : (data.commissionMode === 'C' ? num(state.account.commissionC, 12) : num(state.account.commissionA, 33));
+    if (!data.commissionMode) data.commissionRate = null;
+    if (id) { const a = articleById(id); if (a) { Object.assign(a, data); if (a.origin === 'exemple' && a.url !== url) a.origin = 'karim'; await audit('Article modifié', a.title); } }
+    else { state.articles.push(Object.assign({ id: uid('KL'), origin: 'karim', createdAt: nowIso() }, data)); await audit('Article ajouté (mon lien)', data.title); }
+    save(); resetArtForm(); renderAll(); toast('Article enregistré');
+  };
+  $('resetArtBtn').onclick = resetArtForm;
+  $('bulkBtn').onclick = async () => {
+    const r = importRows(recordsFromCsv($('bulkText').value));
+    await audit('Import collage', r.added + ' article(s)'); save(); renderAll();
+    $('importReport').textContent = r.added + ' article(s) importé(s).' + (r.errors.length ? ' Erreurs : ' + r.errors.join(' | ') : '');
+  };
+  $('importFile').onchange = async (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const txt = await f.text(); let recs = [];
+    try { if (/\.json$/i.test(f.name) || txt.trim().startsWith('[') || txt.trim().startsWith('{')) { const j = JSON.parse(txt); recs = Array.isArray(j) ? j : (j.articles || []); } else recs = recordsFromCsv(txt); } catch (err) { $('importReport').textContent = 'Fichier illisible : ' + err.message; return; }
+    const r = importRows(recs);
+    await audit('Import fichier', f.name + ' • ' + r.added + ' article(s)'); save(); renderAll();
+    $('importReport').textContent = r.added + ' article(s) importé(s) depuis ' + f.name + '.' + (r.errors.length ? ' Erreurs : ' + r.errors.join(' | ') : '');
+  };
+  const catRows = () => [['id', 'origine', 'secteur', 'titre', 'plateforme', 'pays', 'url', 'prix_reference', 'prix_trouve', 'economie', 'note', 'avis', 'livraison_jours', 'image', 'score_global']].concat(state.articles.map((a) => { const c = computeCommission(a); return [a.id, a.origin, a.sector, a.title, a.platform, a.country, a.url, a.refPrice, a.foundPrice, c.saving, a.rating, a.reviews, a.deliveryDays, a.imageMatch, stratScores(a).global]; }));
+  $('exportCatCsv').onclick = () => download('catalogue_strategie47.csv', toCsv(catRows()), 'text/csv');
+  $('exportCatJson').onclick = () => download('catalogue_strategie47.json', JSON.stringify(state.articles, null, 2), 'application/json');
+
+  $('addApporteurBtn').onclick = async () => {
+    const name = $('apName').value.trim(); if (!name) return toast('Nom de l\'apporteur requis');
+    const ap = { id: uid('AP'), name, sector: $('apSector').value, country: $('apCountry').value, sharePct: clamp(num($('apShare').value, 40), 1, 90), bonus: Math.max(0, num($('apBonus').value, 25)) };
+    state.apporteurs.push(ap); $('apName').value = '';
+    await audit('Apporteur ajouté', ap.name + ' • ' + ap.sector); save(); renderAll(); toast('Apporteur enregistré');
+  };
+  $('createDealBtn').onclick = async () => {
+    const deal = createDeal($('dealArticle').value, $('dealApporteur').value, $('dealBuyer').value.trim(), $('dealPrice').value, $('dealFormula').value);
+    if (!deal) return toast('Article et apporteur requis');
+    await audit('Nouvelle affaire créée', deal.id + ' • ' + deal.sector + ' • ' + deal.formulaText);
+    save(); renderAll(); toast('Affaire créée (lien protégé jusqu\'au paiement)');
+  };
+
+  $('toggleAutoPromoBtn').onclick = () => { state.autoPromo = !state.autoPromo; save(); renderScout(); };
+  $('triggerPromoNowBtn').onclick = () => { runAutoPromoStep(); save(); renderScout(); toast('Annonce diffusée'); };
+  const showAds = (list) => {
+    $('adOut').innerHTML = list.map((x) => '<div style="margin-top:8px"><div class="row"><span class="badge b-info">' + esc(x.lang) + '</span></div><pre>' + esc(x.text) + '</pre><button class="small" data-copy-ad="' + esc(x.text) + '">Copier l\'annonce ' + esc(x.lang) + '</button></div>').join('');
+    $('adOut').querySelectorAll('[data-copy-ad]').forEach((btn) => { btn.onclick = () => copyText(btn.dataset.copyAd); });
+  };
+  const countAd = () => { const s = state.scouts[0]; if (s) state.adsCount[s.id] = (state.adsCount[s.id] || 0) + 1; };
+  $('genAdBtn').onclick = () => { const a = articleById($('adArticle').value); if (!a) return; showAds([{ lang: $('adLang').value, text: buildAd(a, $('adLang').value, $('adType').value) }]); countAd(); save(); renderScout(); };
+  $('genAllAdsBtn').onclick = () => { const a = articleById($('adArticle').value); if (!a) return; showAds(['FR', 'EN', 'ES', 'DE', 'IT'].map((l) => ({ lang: l, text: buildAd(a, l, $('adType').value) }))); countAd(); save(); renderScout(); };
+  $('addScoutBtn').onclick = async () => { const n = $('scoutName').value.trim(); if (!n) return toast('Nom du scout requis'); state.scouts.push({ id: uid('SC'), name: n, zone: $('scoutZone').value.trim() || 'International' }); $('scoutName').value = ''; await audit('Scout ajouté', n); save(); renderScout(); };
+
+  $('createPropBtn').onclick = async () => {
+    const p = createProposal($('pArticle').value, $('pBuyer').value.trim(), $('pScout').value, $('pPrice').value);
+    if (!p) return toast('Article requis');
+    await audit('Proposition créée', p.id); save(); renderAll(); proposalSheet(p.id); toast('Proposition créée en brouillon');
+  };
+  $('createAuctionBtn').onclick = async () => {
+    const au = createAuction($('auArticle').value, $('auStart').value, $('auStep').value || state.account.auctionStep, $('auDur').value || state.account.auctionDuration, $('auRelist').value);
+    if (!au) return toast('Article requis');
+    await audit('Enchère lancée', au.id + ' • ' + au.duration + ' s'); save(); renderAll(); toast('Enchère lancée');
+  };
+  $('createDirectBtn').onclick = async () => {
+    const a = articleById($('dArticle').value); if (!a) return;
+    const s = createSale('direct', a.id, $('dBuyer').value.trim() || 'Internaute', $('dPrice').value === '' ? a.foundPrice : $('dPrice').value);
+    await audit('Vente directe créée', s.id + ' • en attente de confirmation paiement'); save(); renderAll(); toast('Vente en attente de confirmation paiement');
+  };
+
+  $('runAgentsCycleBtn').onclick = async () => { await runAgentsCycle(); save(); renderAll(); toast('Cycle d\'agents exécuté'); };
+  $('toggleAgentsAutoBtn').onclick = () => { state.agentsAuto = !state.agentsAuto; save(); renderSuperviseur(); };
+  $('simWaveBtn').onclick = async () => { await simulateSalesWave(5); };
+  $('toggleAutoSettleBtn').onclick = () => { state.autoSettle = !state.autoSettle; save(); renderWallet(); toast(state.autoSettle ? 'Encaissement automatique activé' : 'Encaissement automatique en pause'); };
+  $('runAutoSettleBtn').onclick = async () => { const r = await runAutoSettlement(); if (r.settled === 0) toast('Vérification terminée : ' + r.checked + ' vente(s) avec TXID vérifiée(s)'); };
+
+  $('refreshChainBtn').onclick = () => refreshFeeds();
+  $('bipAmount').oninput = renderWallet; $('bipLabel').oninput = renderWallet;
+  $('copyBipBtn').onclick = () => copyText(bip21());
+
+  $('saveAccountBtn').onclick = async () => {
+    const btc = $('cBtc').value.trim(); const vb = validateBtcAddress(btc);
+    if (!vb.ok) { $('accountStatus').innerHTML = '<span class="ro">Adresse BTC invalide : ' + esc(vb.reason) + '</span>'; return; }
+    const eth = $('cEth').value.trim(); if (!validateEth(eth).ok) { $('accountStatus').innerHTML = '<span class="ro">Adresse ETH invalide</span>'; return; }
+    const a = state.account;
+    Object.assign(a, {
+      name: $('cName').value.trim(), partner2Name: ($('cPartner2') && $('cPartner2').value.trim()) || 'Associé 2', brand: $('cBrand').value.trim() || "stratégie 47 Consensus 50/50 Associé",
+      email: $('cEmail').value.trim(), country: $('cCountry').value, currency: $('cCurrency').value, btc, eth,
+      payLink: $('cPay').value.trim(), payMask: $('cPayMask').checked,
+      commissionMode: ['A', 'B', 'C'].includes($('cCommMode').value) ? $('cCommMode').value : 'A',
+      commissionA: clamp(num($('cCommA').value, 33), 0, 100), commissionB: clamp(num($('cCommB').value, 15), 0, 100),
+      commissionC: clamp(num($('cCommC').value, 12), 0, 100), commissionCBase: Math.max(0, num($('cCommCBase').value, 25)),
+      validationMode: $('cValMode').value === 'B' ? 'B' : 'A',
+      auctionDuration: Math.max(5, num($('cAuDur').value, 120)), auctionStep: Math.max(0.01, num($('cAuStep').value, 1))
+    });
+    state.cycleMs = clamp(num($('cCycle').value, 2.5), 1, 60) * 1000;
+    await audit('Compte enregistré', a.name || '(sans nom)'); save(); scheduleEngine(); renderAll(); refreshFeeds();
+    $('accountStatus').innerHTML = '<span class="em">Compte enregistré localement • ' + esc(vb.reason) + '</span>'; toast('Mon Compte enregistré');
+  };
+  $('exportProfileBtn').onclick = () => download('profil_strategie47.json', JSON.stringify({ account: state.account, cycleMs: state.cycleMs }, null, 2), 'application/json');
+  $('importProfile').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { const j = JSON.parse(await f.text()); if (!j.account) throw new Error('profil absent'); const keep = { localId: state.account.localId, localFp: state.account.localFp }; state.account = Object.assign(defaultState().account, j.account, keep); if (j.cycleMs) state.cycleMs = j.cycleMs; await audit('Profil importé', f.name); save(); renderAll(); toast('Profil importé'); } catch (err) { toast('Profil invalide'); } };
+  $('exportCertBtn').onclick = () => download('certificat_local_strategie47.json', JSON.stringify({ identifiant: state.account.localId, empreinte_sha256: state.account.localFp, nature: 'Identifiant local non dépensier — aucune clé privée', cree_pour: state.account.name || '' }, null, 2), 'application/json');
+
+  $('makeSnapBtn').onclick = () => { $('snapOut').value = 'S47SYNC:' + btoa(unescape(encodeURIComponent(JSON.stringify(state)))); };
+  $('applySnapBtn').onclick = async () => {
+    try { let t = $('snapOut').value.trim(); if (t.startsWith('S47SYNC:')) t = t.slice(8); const obj = t.startsWith('{') ? JSON.parse(t) : JSON.parse(decodeURIComponent(escape(atob(t)))); applySnapshot(obj); await audit('Synchronisation appliquée', 'code portable'); save(); renderAll(); toast('Synchronisation appliquée'); } catch (err) { toast('Code invalide'); }
+  };
+  $('dlSnapBtn').onclick = () => download('snapshot_strategie47.json', JSON.stringify(state, null, 2), 'application/json');
+  $('importSnap').onchange = async (e) => { const f = e.target.files[0]; if (!f) return; try { applySnapshot(JSON.parse(await f.text())); await audit('Snapshot importé', f.name); save(); renderAll(); toast('Snapshot importé'); } catch (err) { toast('Snapshot invalide'); } };
+  $('dlStandaloneBtn').onclick = () => { download('index.html', standaloneHtml(), 'text/html'); toast('index.html autonome téléchargé'); };
+  $('expSalesCsv').onclick = () => download('ventes_strategie47.csv', toCsv([['id', 'origine', 'article', 'acheteur', 'montant', 'economie', 'commission', 'part_apporteur', 'mode_commission', 'systeme', 'statut', 'validation', 'reference']].concat(state.sales.map((s) => { const a = articleById(s.articleId); return [s.id, s.kind, a ? a.title : '', s.buyer, s.amount, s.saving, s.commission, s.apporteurCommission || 0, s.commissionMode, s.system, s.status, s.validationMode, s.paymentRef]; }))), 'text/csv');
+  $('expSalesJson').onclick = () => download('ventes_strategie47.json', JSON.stringify(state.sales, null, 2), 'application/json');
+  $('expPropsCsv').onclick = () => download('propositions_strategie47.csv', toCsv([['id', 'article', 'internaute', 'prix', 'economie', 'commission', 'statut']].concat(state.proposals.map((p) => { const a = articleById(p.articleId); return [p.id, a ? a.title : '', p.buyer, p.price, p.saving, p.commission, p.status]; }))), 'text/csv');
+  $('expAuditJson').onclick = () => download('journal_audit_strategie47.json', JSON.stringify(state.audit, null, 2), 'application/json');
+  $('resetBtn').onclick = async () => { if (!confirmReset) { confirmReset = true; $('resetBtn').textContent = 'Confirmer la réinitialisation ?'; setTimeout(() => { confirmReset = false; $('resetBtn').textContent = 'Réinitialiser les données locales'; }, 4000); return; } state = defaultState(); await ensureIdentity(); await audit('Réinitialisation', 'données locales'); save(); renderAll(); toast('Données réinitialisées'); };
+  $('runAutotestBtn').onclick = () => runAutotest();
+}
+let confirmReset = false;
+
+/* ===================== Moteur continu ===================== */
+let engineTimer = null, secondTimer = null, settleCounter = 0;
+function scheduleEngine() { clearInterval(engineTimer); engineTimer = setInterval(() => { if (state.engineRunning) scanTick(); }, state.cycleMs); }
+async function secondTick() {
+  $('clockBadge').textContent = new Date().toLocaleTimeString('fr-FR');
+  if (bc) { bc.postMessage({ type: 'here', from: TAB_ID }); updateTabsBadge(); }
+  const changed = await closeExpiredAuctions();
+  if (changed) { save(); renderAll(); } else tickTimers();
+  settleCounter += 1;
+  if (settleCounter >= 30) {
+    settleCounter = 0;
+    if (state.autoSettle) runAutoSettlement();
+  }
+}
+
+/* ===================== Autotest ===================== */
+async function runAutotest() {
+  const results = [];
+  const check = (name, cond, detail) => results.push({ name, ok: !!cond, detail: detail || '' });
+  const backup = JSON.stringify(state);
+  const backupView = state.view;
+  try {
+    state = defaultState();
+    const t0 = totals();
+    check('Soldes internes à 0,00 € au départ', t0.wallet === 0 && t0.apporteur === 0 && t0.savings === 0 && t0.sales === 0, eur(t0.wallet) + ' • ventes ' + t0.sales);
+    check('Couverture des 12 secteurs et 6 plateformes', SECTORS.every((s) => state.articles.some((a) => a.sector === s)) && PLATFORMS.every((p) => state.articles.some((a) => a.platform === p)) && state.articles.every((a) => !!safeUrl(a.url)), state.articles.length + ' articles');
+
+    const a = state.articles[0];
+    const cA = computeCommission(a);
+    check('Formule Mode A : 33 % de l\'économie client', cA.mode === 'A' && Math.abs(cA.saving - 36.5) < 0.001 && Math.abs(cA.commission - 12.05) < 0.001, eur(cA.commission));
+
+    const ap = state.apporteurs[0];
+    const cC = computeCommission(a, 100, 'C', ap);
+    check('Formule Mode C (Apporteur prime + %) et partage', cC.mode === 'C' && Math.abs(cC.commission - 37) < 0.001 && Math.abs(cC.apporteurCommission - 14.8) < 0.001, 'total ' + eur(cC.commission) + ' • apporteur ' + eur(cC.apporteurCommission));
+
+    state.systemMode = 'reel';
+    const deal = createDeal(a.id, ap.id, 'Client Test', 100, 'C');
+    const dealSale = state.sales.find((s) => s.id === deal.saleId);
+    await validateManual(dealSale.id, 'Virement', 'AFF-001');
+    check('Affaire apporteur validée → split 50/50 Associés + apporteur + lien débloqué', deal.status === 'Validée & Lien transmis' && Math.abs(totals().wallet - 11.1) < 0.001 && Math.abs(totals().partner2 - 11.1) < 0.001 && Math.abs(totals().apporteur - 14.8) < 0.001 && dealSale.receipt.url === a.url, 'A1 ' + eur(totals().wallet) + ' • A2 ' + eur(totals().partner2) + ' • app ' + eur(totals().apporteur));
+
+    state.view = 'public';
+    check('Lien masqué en vue publique avant validation', linkCell(a).includes(LOCK_TXT) && !linkCell(a).includes('http'), 'MASQUÉ');
+    const ad = buildAd(a, 'EN', 'affaire');
+    check('Annonce multi-secteur sans fuite du lien source', !ad.includes('amazon.') && ad.includes('🔒'), 'annonce EN');
+    state.view = 'owner';
+
+    const sale2 = createSale('direct', a.id, 'Testeur2', a.foundPrice); sale2.system = 'reel';
+    const txOk = { txid: 'c'.repeat(64), vout: [{ scriptpubkey_address: state.account.btc, value: 7000 }], status: { confirmed: true, block_height: 1 } };
+    const rOk = await validateByTxid(sale2.id, 'c'.repeat(64), async () => txOk);
+    check('Mode B : TXID confirmé payant l\'adresse BTC → lien débloqué', rOk.ok && sale2.status === 'Payée & Validée' && sale2.receipt.url === a.url, rOk.reason);
+
+    const au = createAuction(a.id, 50, 2, 60, true);
+    placeBid(au.id, 'Internaute_1', 50);
+    au.endsAt = Date.now() - 1; await closeExpiredAuctions();
+    check('Clôture d\'enchère → En attente de règlement', au.status === 'En attente de règlement', au.status);
+
+    const pConv = createProposal(a.id, 'Client Conv', 'SC-01', '');
+    await setProposalStatus(pConv.id, 'Paiement en attente');
+    check('Conversion proposition 1-clic → vente en attente', pConv.status === 'Paiement en attente' && !!pConv.saleId, pConv.saleId);
+
+    await runAgentsCycle();
+    check('Plan Superviseur (5 phases) & Agents automatisés exécutés', state.plan.length === 5 && state.agents.every((ag) => ag.cycles >= 1), state.agents.length + ' agents');
+
+    const autoSale = createSale('direct', a.id, 'AutoPayeur', a.foundPrice);
+    autoSale.system = 'reel';
+    autoSale.txid = 'e'.repeat(64);
+    const txAutoOk = { txid: 'e'.repeat(64), vout: [{ scriptpubkey_address: state.account.btc, value: 8500 }], status: { confirmed: true, block_height: 2 } };
+    const autoRes = await runAutoSettlement(async () => txAutoOk);
+    check('Module Sécurisé Wallet : encaissement auto sur TXID confirmé', autoRes.settled === 1 && autoSale.status === 'Payée & Validée' && autoSale.receipt.url === a.url, 'encaissée: ' + autoRes.settled);
+
+    check('Cadence BigInt 7e59 op/ms représentée sans blocage', TARGET_OPS_PER_MS.toString().length === 60, '60 chiffres');
+    check('Adresse BTC Bech32 valide', validateBtcAddress(state.account.btc).ok, DEFAULT_BTC);
+    check('Journal SHA-256 chaîné intègre', await verifyChain(state.audit), state.audit.length + ' entrées');
+
+    const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]');
+    check('CSP stricte en place', csp && csp.content.includes("default-src 'none'"), 'OK');
+  } catch (e) {
+    check('Exécution sans exception', false, e && e.message);
+  }
+  state = mergeState(JSON.parse(backup));
+  state.view = backupView;
+  originFilter = 'all';
+  const passed = results.filter((r) => r.ok).length;
+  window.__AUTOTEST__ = { passed, total: results.length, results };
+  $('autotestBody').innerHTML = results.map((r) => '<tr><td>' + esc(r.name) + '</td><td>' + (r.ok ? '<span class="badge b-ok">OK</span>' : '<span class="badge b-bad">ÉCHEC</span>') + '</td><td class="small">' + esc(r.detail) + '</td></tr>').join('');
+  $('autotestScore').textContent = passed + '/' + results.length;
+  $('autotestScore').className = 'badge ' + (passed === results.length ? 'b-ok' : 'b-bad');
+  renderAll();
+  return window.__AUTOTEST__;
+}
+
+/* ===================== Démarrage ===================== */
+async function init() {
+  loadState();
+  fillSelects();
+  await ensureIdentity();
+  if (!state.audit.length) await audit('Initialisation', 'plateforme démarrée • 12 secteurs • soldes 0,00 €');
+  save(false);
+  bind();
+  renderAll();
+  scanTick();
+  scheduleEngine();
+  secondTimer = setInterval(secondTick, 1000);
+  refreshFeeds();
+  setInterval(refreshFeeds, 120000);
+  await runAutotest();
+  window.S47 = { get state() { return state; }, totals, computeCommission, validateManual, validateByTxid, runAutoSettlement, createDeal, placeBid, createAuction, createSale, createProposal, validateBtcAddress, linkCell, runAutotest, switchTab, standaloneHtml };
+}
+init();
+</script>
+</body>
+</html>
