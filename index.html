@@ -493,6 +493,18 @@
     </div>
 
     <div class="card">
+      <div class="row" style="justify-content:space-between">
+        <h2>🔍 Scout Chercheur d'Affaires &amp; Hub Promotion Multi-Plateformes</h2>
+        <div class="row">
+          <button id="scoutDiscoverBtn" class="primary">⚡ Découvrir 5 nouvelles affaires</button>
+          <button id="copyPromoPackBtn" class="accent">📋 Copier Pack Promo (5 Langues)</button>
+        </div>
+      </div>
+      <p class="note">Publiez et partagez vos offres en 1 clic sur toutes les plateformes sociales &amp; messageries B2B (WhatsApp, Telegram, LinkedIn, X/Twitter, Email). Les liens sources restent 🔒 protégés jusqu'au paiement.</p>
+      <div class="row" id="shareLinksRow" style="margin-top:8px"></div>
+    </div>
+
+    <div class="card">
       <h2>Générateur d'Annonces Scout International (FR, EN, ES, DE, IT)</h2>
       <div class="row">
         <label>Article<select id="adArticle" style="min-width:240px"></select></label>
@@ -864,28 +876,52 @@ function searchUrl(platform, country, term) {
 const EXAMPLES_RAW = [
   ['Casque Audio ANC Pro', 'High-Tech & Électronique', 'Amazon', 'DE', 149.00, 112.50, 4.8, 2841, 2, 'identique'],
   ['Montre Connectée Titanium', 'High-Tech & Électronique', 'Fnac', 'FR', 219.00, 164.00, 4.7, 1290, 2, 'identique'],
+  ['Écran OLED 34" UltraWide Pro', 'High-Tech & Électronique', 'Amazon', 'ES', 899.00, 649.00, 4.8, 620, 3, 'identique'],
+  ['Projecteur Laser 4K Cinéma', 'High-Tech & Électronique', 'eBay', 'UK', 1290.00, 910.00, 4.6, 315, 4, 'identique'],
   ['Station Travail IA RTX', 'Informatique, IA & SaaS', 'Amazon', 'FR', 2490.00, 1980.00, 4.9, 412, 3, 'identique'],
   ['Serveur NAS Entreprise 4 Baies', 'Informatique, IA & SaaS', 'eBay', 'DE', 690.00, 515.00, 4.6, 310, 4, 'identique'],
+  ['Mini PC Cluster Docker 64Go', 'Informatique, IA & SaaS', 'AliExpress', 'US', 780.00, 540.00, 4.7, 480, 6, 'identique'],
+  ['Switch Manageable 24 Ports 10G', 'Informatique, IA & SaaS', 'Amazon', 'UK', 590.00, 425.00, 4.8, 210, 3, 'identique'],
   ['Kit Domotique & Serrure Connectée Immo', 'Immobilier & Investissement', 'Cdiscount', 'FR', 420.00, 295.00, 4.5, 580, 3, 'identique'],
   ['Télémètre Laser Bâtiment 100m', 'Immobilier & Investissement', 'Amazon', 'ES', 139.00, 94.00, 4.7, 920, 3, 'identique'],
+  ['Caméra Thermique Inspection Immo', 'Immobilier & Investissement', 'eBay', 'DE', 490.00, 339.00, 4.6, 275, 4, 'identique'],
+  ['Détecteur Humidité & Fuite Pro', 'Immobilier & Investissement', 'Fnac', 'FR', 169.00, 118.00, 4.5, 190, 2, 'identique'],
   ['Borne Recharge VE 22kW', 'Automobile & Mobilité', 'Amazon', 'DE', 680.00, 489.00, 4.8, 1120, 2, 'identique'],
   ['Valise Diagnostic OBD2 Pro', 'Automobile & Mobilité', 'AliExpress', 'US', 340.00, 218.00, 4.4, 740, 6, 'identique'],
+  ['Trottinette Électrique Longue Autonomie', 'Automobile & Mobilité', 'Cdiscount', 'FR', 699.00, 489.00, 4.6, 860, 3, 'identique'],
+  ['Dashcam 4K GPS Double Caméra', 'Automobile & Mobilité', 'Amazon', 'IT', 189.00, 129.00, 4.7, 1430, 2, 'identique'],
   ['Kit Panneau Solaire 3000W Hybride', 'Énergie & Solaire', 'Cdiscount', 'FR', 1890.00, 1340.00, 4.7, 430, 5, 'identique'],
   ['Batterie LiFePO4 48V 100Ah', 'Énergie & Solaire', 'eBay', 'UK', 1290.00, 899.00, 4.6, 260, 4, 'identique'],
+  ['Station Énergie Portable 2000Wh', 'Énergie & Solaire', 'Amazon', 'DE', 1499.00, 1049.00, 4.9, 980, 3, 'identique'],
+  ['Onduleur Solaire MPPT 5kW', 'Énergie & Solaire', 'AliExpress', 'ES', 790.00, 535.00, 4.5, 340, 7, 'identique'],
   ['Perforateur Burineur Sans Fil Pro', 'BTP & Matériel Pro', 'Amazon', 'FR', 329.00, 239.00, 4.8, 1540, 2, 'identique'],
   ['Niveau Laser Rotatif 360° Chantier', 'BTP & Matériel Pro', 'AliExpress', 'JP', 240.00, 154.00, 4.1, 310, 8, 'ecart'],
+  ['Poste à Souder Inverter IGBT 200A', 'BTP & Matériel Pro', 'Cdiscount', 'FR', 380.00, 259.00, 4.7, 490, 3, 'identique'],
+  ['Groupe Électrogène Insonorisé 3500W', 'BTP & Matériel Pro', 'eBay', 'IT', 790.00, 565.00, 4.6, 220, 5, 'identique'],
   ['Lot 50 Unités Écouteurs Grossiste', 'E-commerce & Grossiste', 'AliExpress', 'US', 650.00, 390.00, 4.5, 890, 7, 'identique'],
   ['Imprimante Thermique Étiquettes Pro', 'E-commerce & Grossiste', 'Amazon', 'IT', 159.00, 108.00, 4.6, 1340, 3, 'identique'],
+  ['Lot 20 Chargeurs GaN 65W B2B', 'E-commerce & Grossiste', 'AliExpress', 'FR', 480.00, 295.00, 4.7, 610, 6, 'identique'],
+  ['Studio Photo LED Pliable 80cm', 'E-commerce & Grossiste', 'Amazon', 'DE', 189.00, 128.00, 4.6, 530, 3, 'identique'],
   ['Montre Automatique Chronographe', 'Luxe & Horlogerie', 'Rakuten', 'JP', 890.00, 640.00, 4.8, 520, 4, 'identique'],
   ['Mallette Cuir Pleine Fleur Direction', 'Luxe & Horlogerie', 'eBay', 'IT', 390.00, 265.00, 4.7, 190, 4, 'identique'],
+  ['Remontoir Montres Automatiques 4 Places', 'Luxe & Horlogerie', 'Amazon', 'UK', 249.00, 169.00, 4.6, 310, 3, 'identique'],
+  ['Stylo Plume Édition Prestige Laqué', 'Luxe & Horlogerie', 'Fnac', 'FR', 290.00, 205.00, 4.8, 140, 2, 'identique'],
   ['Machine Espresso Barista Double Chaudière', 'Agroalimentaire & Restauration', 'Fnac', 'FR', 790.00, 589.00, 4.8, 670, 2, 'identique'],
   ['Robot Pâtissier Professionnel 10L', 'Agroalimentaire & Restauration', 'Cdiscount', 'ES', 520.00, 369.00, 4.5, 410, 4, 'identique'],
+  ['Machine Sous Vide Pro Inox', 'Agroalimentaire & Restauration', 'Amazon', 'DE', 299.00, 209.00, 4.7, 820, 3, 'identique'],
+  ['Four Pizza Électrique 450°C', 'Agroalimentaire & Restauration', 'eBay', 'IT', 450.00, 319.00, 4.8, 390, 4, 'identique'],
   ['Fauteuil Ergonomique Médical Certifié', 'Santé & Bien-être', 'Amazon', 'DE', 480.00, 339.00, 4.7, 1890, 3, 'identique'],
   ['Tensiomètre Connecté Clinique', 'Santé & Bien-être', 'Fnac', 'FR', 119.00, 84.00, 4.6, 940, 2, 'identique'],
+  ['Purificateur Air HEPA H13 Pro', 'Santé & Bien-être', 'Amazon', 'UK', 349.00, 239.00, 4.8, 1120, 2, 'identique'],
+  ['Pistolet Massage Récupération Pro', 'Santé & Bien-être', 'Cdiscount', 'FR', 179.00, 115.00, 4.7, 760, 2, 'identique'],
   ['Terminal TPE Sans Contact Pro', 'Finance & Courtage', 'Amazon', 'UK', 189.00, 129.00, 4.7, 810, 2, 'identique'],
   ['Coffre-Fort Ignifuge Biométrique', 'Finance & Courtage', 'Cdiscount', 'FR', 440.00, 310.00, 4.6, 380, 3, 'identique'],
+  ['Compteuse Trieuse Billets UV/MG', 'Finance & Courtage', 'eBay', 'DE', 260.00, 179.00, 4.7, 290, 3, 'identique'],
+  ['Clé Sécurité Matérielle FIDO2 Lot 5', 'Finance & Courtage', 'Amazon', 'US', 275.00, 195.00, 4.9, 640, 4, 'identique'],
   ['Diable Électrique Monte-Escalier 200kg', 'Transport & Logistique', 'eBay', 'DE', 1150.00, 820.00, 4.5, 145, 5, 'identique'],
-  ['Scanner Code-Barres Inventaire Sans Fil', 'Transport & Logistique', 'Rakuten', 'JP', 145.00, 96.00, 4.4, 290, 4, 'identique']
+  ['Scanner Code-Barres Inventaire Sans Fil', 'Transport & Logistique', 'Rakuten', 'JP', 145.00, 96.00, 4.4, 290, 4, 'identique'],
+  ['Transpalette Manuel 2500kg Balance', 'Transport & Logistique', 'Cdiscount', 'FR', 690.00, 495.00, 4.6, 180, 4, 'identique'],
+  ['Balance Colis Industrielle 150kg', 'Transport & Logistique', 'Amazon', 'ES', 129.00, 86.00, 4.7, 940, 3, 'identique']
 ];
 
 const EXAMPLES = EXAMPLES_RAW.map((e, i) => ({
@@ -1776,6 +1812,18 @@ function renderScout() {
   $('livePromoCard').innerHTML = latest
     ? '<div class="hd"><span class="badge b-ok">Annonce en rotation continue • ' + esc(latest.lang) + '</span><span class="badge b-info">' + esc(latest.sector) + '</span><span class="small muted">' + esc(latest.time) + '</span></div><pre>' + esc(latest.text) + '</pre>'
     : '<span class="small muted">En attente de diffusion…</span>';
+  if ($('shareLinksRow')) {
+    const shareText = latest ? latest.text : 'Découvrez Stratégie 47 Consensus 50/50 — Offres certifiées multi-secteurs !';
+    const siteUrl = location.href.startsWith('http') ? location.href.split('#')[0] : 'https://elbrirchi47-cmd.github.io/strategie47-consensus-5050/';
+    const encT = encodeURIComponent(shareText + '\n' + siteUrl);
+    const encU = encodeURIComponent(siteUrl);
+    $('shareLinksRow').innerHTML =
+      '<a class="btn small" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=' + encT + '">WhatsApp</a>' +
+      '<a class="btn small" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url=' + encU + '&text=' + encodeURIComponent(shareText) + '">Telegram</a>' +
+      '<a class="btn small" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=' + encU + '">LinkedIn</a>' +
+      '<a class="btn small" target="_blank" rel="noopener noreferrer" href="https://twitter.com/intent/tweet?text=' + encT + '">X / Twitter</a>' +
+      '<a class="btn small" href="mailto:?subject=' + encodeURIComponent('Offre Stratégie 47 Consensus 50/50') + '&body=' + encT + '">Email B2B</a>';
+  }
   $('promoLogBody').innerHTML = state.promoLogs.map((l) => '<tr><td>' + esc(l.time) + '</td><td>' + esc(l.sector) + '</td><td>' + esc(l.title) + '</td><td><span class="badge">' + esc(l.lang) + '</span></td><td class="small mono">' + esc(l.formula) + '</td><td class="em">' + eur(l.saving) + '</td><td><span class="lock">🔒 Protégé</span></td></tr>').join('') || '<tr><td colspan="7" class="muted">Aucune diffusion enregistrée.</td></tr>';
 }
 
@@ -2140,6 +2188,22 @@ function bind() {
 
   $('toggleAutoPromoBtn').onclick = () => { state.autoPromo = !state.autoPromo; save(); renderScout(); };
   $('triggerPromoNowBtn').onclick = () => { runAutoPromoStep(); save(); renderScout(); toast('Annonce diffusée'); };
+  if ($('scoutDiscoverBtn')) $('scoutDiscoverBtn').onclick = async () => {
+    const top = state.articles.slice().sort((x, y) => stratScores(y).global - stratScores(x).global).slice(0, 5);
+    top.forEach((a) => {
+      const sc = state.scouts[0] ? state.scouts[0].id : '';
+      createProposal(a.id, 'Lead_Auto_' + a.country, sc, a.foundPrice);
+      runAutoPromoStep();
+    });
+    await audit('Scout Chercheur', '5 nouvelles affaires détectées et proposées');
+    save(); renderAll(); toast('5 nouvelles affaires découvertes et prêtes à vendre !');
+  };
+  if ($('copyPromoPackBtn')) $('copyPromoPackBtn').onclick = () => {
+    const a = articleById($('adArticle').value) || state.articles[0]; if (!a) return;
+    const siteUrl = location.href.startsWith('http') ? location.href.split('#')[0] : 'https://elbrirchi47-cmd.github.io/strategie47-consensus-5050/';
+    const pack = ['FR', 'EN', 'ES', 'DE', 'IT'].map((l) => buildAd(a, l, 'annonce') + '\n👉 ' + siteUrl).join('\n\n---\n\n');
+    copyText(pack);
+  };
   const showAds = (list) => {
     $('adOut').innerHTML = list.map((x) => '<div style="margin-top:8px"><div class="row"><span class="badge b-info">' + esc(x.lang) + '</span></div><pre>' + esc(x.text) + '</pre><button class="small" data-copy-ad="' + esc(x.text) + '">Copier l\'annonce ' + esc(x.lang) + '</button></div>').join('');
     $('adOut').querySelectorAll('[data-copy-ad]').forEach((btn) => { btn.onclick = () => copyText(btn.dataset.copyAd); });
